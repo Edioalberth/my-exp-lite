@@ -11,6 +11,7 @@
 - Updated the login flow so mock credentials are matched against collaborator records and successful login selects the matching collaborator data.
 - Added demo-only passwords to the mock CV fixture and aligned mock emails with the `@soprasteria.com` login domain.
 - Added focused auth service tests for credential failure and collaborator selection behavior.
+- Added a lightweight FastAPI backend proof for Docling-based CV text extraction, including health and upload endpoints, response schema, setup docs, and backend ignore rules.
 
 ## Upcoming Milestones
 

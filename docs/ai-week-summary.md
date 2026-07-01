@@ -53,6 +53,10 @@ The human-reviewed decisions were to keep this as POC-only plaintext mock authen
 
 The first implementation uses a deterministic mock AI extraction service. This keeps the demo reliable while preserving a clean boundary for later integration with Docling, Hugging Face, or another LLM-backed backend service.
 
+The next implementation slice introduces a small Python FastAPI backend dedicated to document processing. Copilot helped shape this backend-only proof around a health endpoint, a PDF/DOCX upload endpoint, a Docling parser service, and a response schema that returns file metadata, extracted character count, a bounded preview, and human-review warnings. The human-reviewed architecture decision was to keep Angular unchanged for this slice and prove backend text extraction before mapping or applying imported data.
+
+Docling runs server-side so CV files and any future model/provider calls stay out of frontend code. Temporary uploads are deleted after parsing, local sample CVs are ignored under `backend/samples/`, and the endpoint avoids logging raw CV content. OCR and table-structure extraction are disabled in this first proof to keep the local setup lightweight; scanned PDFs and richer structured extraction are documented follow-ups.
+
 ## Impact
 
 Copilot accelerates scaffolding, model derivation, UI generation, documentation, and test planning. The highest-value use is delegating repeatable structure while keeping human review for data mapping, privacy, and final behavior.
