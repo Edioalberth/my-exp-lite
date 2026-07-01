@@ -4,7 +4,7 @@ myExpLite is an Angular and Angular Material proof of concept created for AI Wee
 
 ## Current Scope
 
-- Login with `@soprasteria.com` email validation and safe-password validation.
+- Login with `@soprasteria.com` email validation, safe-password validation, and mock collaborator credential matching.
 - Protected application shell with `My Profile`, `My CV`, and logout.
 - Profile form for name, job title, GitHub, LinkedIn, and biography.
 - CV tabs for education, skills, professional experience, and full CV view.
@@ -21,10 +21,15 @@ npm start
 
 Open `http://localhost:4200/`.
 
-Demo login example:
+Demo login examples:
 
-- Email: `demo@soprasteria.com`
-- Password: `Demo@1234`
+- Email: `maria.lopez@soprasteria.com`
+- Password: `Maria@20501`
+
+- Email: `carlos.garcia@soprasteria.com`
+- Password: `Carlos@20502`
+
+Successful login selects the matching collaborator from `src/assets/mock/full-cv.json`, so each account displays its own profile and CV data. These plaintext passwords are demo-only mock credentials for the POC.
 
 ## Verify
 

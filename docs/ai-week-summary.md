@@ -36,6 +36,12 @@ The instruction, skill, prompt, and agent files were reviewed and aligned with t
 
 This summary update was assisted by Copilot using the AI Week documentation instructions and the `ai-week-summary-writer` skill guidance.
 
+## Login Auth Refinement
+
+The login screen review identified that the previous implementation accepted any valid Sopra-domain email with a strong password and always displayed the first collaborator from the mock CV data. Copilot was used with the `angular-feature-slice` skill to implement a focused auth feature slice: mock collaborator records now include demo-only passwords, emails are aligned to `@soprasteria.com`, `AuthService` delegates credential matching to the mock data service, and successful login selects the corresponding collaborator before profile/CV screens render.
+
+The human-reviewed decisions were to keep this as POC-only plaintext mock authentication, avoid adding passwords to the UI-facing CV model, and document demo credentials clearly. The applicable customizations were the Angular standalone instructions, CV privacy instructions, POC scope instructions, and AI Week documentation instructions.
+
 ## Plugins and Extensions
 
 - Angular Language Service for Angular template support.

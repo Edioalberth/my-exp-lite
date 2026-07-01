@@ -1,9 +1,11 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { CollaboratorDataService } from './collaborator-data.service';
 
 export const SAFE_PASSWORD_PATTERN = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
+  private readonly collaboratorData = inject(CollaboratorDataService);
   private readonly userEmail = signal<string | null>(null);
 
   readonly email = this.userEmail.asReadonly();
@@ -13,6 +15,12 @@ export class AuthService {
     const normalizedEmail = email.trim().toLowerCase();
 
     if (!normalizedEmail.endsWith('@soprasteria.com') || !SAFE_PASSWORD_PATTERN.test(password)) {
+      return false;
+    }
+
+    const collaborator = this.collaboratorData.selectByCredentials(normalizedEmail, password);
+
+    if (!collaborator) {
       return false;
     }
 
