@@ -51,7 +51,7 @@ import { AuthService, SAFE_PASSWORD_PATTERN } from '../../core/services/auth.ser
               </mat-form-field>
 
               @if (loginFailed) {
-                <p class="error-message">Credentials do not match the POC validation rules.</p>
+                <p class="error-message">Email or password does not match a demo collaborator.</p>
               }
 
               <button mat-flat-button color="primary" type="submit">Login</button>

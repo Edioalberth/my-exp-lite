@@ -13,10 +13,11 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class CollaboratorDataService {
+  private readonly rawCollaborators = (rawCvData as RawCvResponse).item_list;
   private readonly collaborators = signal<CollaboratorCv[]>(
-    (rawCvData as RawCvResponse).item_list.map(mapCollaborator),
+    this.rawCollaborators.map(mapCollaborator),
   );
-  private readonly selectedId = signal<number>((rawCvData as RawCvResponse).item_list[0].userProfileId);
+  private readonly selectedId = signal<number>(this.rawCollaborators[0].userProfileId);
 
   readonly selectedCollaborator = signal(this.collaborators()[0]);
 
@@ -31,6 +32,20 @@ export class CollaboratorDataService {
   selectCollaborator(id: number): void {
     this.selectedId.set(id);
     this.syncSelected();
+  }
+
+  selectByCredentials(email: string, password: string): CollaboratorCv | undefined {
+    const normalizedEmail = email.trim().toLowerCase();
+    const match = this.rawCollaborators.find(
+      (collaborator) => collaborator.email.toLowerCase() === normalizedEmail && collaborator.password === password,
+    );
+
+    if (!match) {
+      return undefined;
+    }
+
+    this.selectCollaborator(match.userProfileId);
+    return this.selectedCollaborator();
   }
 
   updateProfile(profile: Pick<CollaboratorCv, 'name' | 'jobTitle' | 'gitHub' | 'linkedIn' | 'biography'>): void {

@@ -30,6 +30,7 @@ export interface RawProfile extends RawNameEntity {
 export interface RawCollaborator {
   userProfileId: number;
   email: string;
+  password: string;
   name: string;
   surname: string;
   agencyName: string;

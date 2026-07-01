@@ -6,6 +6,12 @@
 - Added Git version-control readiness and a milestone tagging plan.
 - Moved `full-cv.json` into `src/assets/mock/full-cv.json` for mock data usage.
 
+## Unreleased
+
+- Updated the login flow so mock credentials are matched against collaborator records and successful login selects the matching collaborator data.
+- Added demo-only passwords to the mock CV fixture and aligned mock emails with the `@soprasteria.com` login domain.
+- Added focused auth service tests for credential failure and collaborator selection behavior.
+
 ## Upcoming Milestones
 
 - `v0.2.0-auth-shell`: login, protected shell, header navigation, logout.

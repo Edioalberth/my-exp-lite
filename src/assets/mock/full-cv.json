@@ -10,7 +10,8 @@
   "item_list": [
     {
       "userProfileId": 20501,
-      "email": "maria.lopez@empresa.com",
+      "email": "maria.lopez@soprasteria.com",
+      "password": "Maria@20501",
       "cvList": [
         20501
       ],
@@ -449,7 +450,8 @@
     },
     {
       "userProfileId": 20502,
-      "email": "carlos.garcia@empresa.com",
+      "email": "carlos.garcia@soprasteria.com",
+      "password": "Carlos@20502",
       "cvList": [
         20502
       ],
@@ -662,7 +664,8 @@
     },
     {
       "userProfileId": 20503,
-      "email": "laura.sanchez@empresa.com",
+      "email": "laura.sanchez@soprasteria.com",
+      "password": "Laura@20503",
       "cvList": [
         20503
       ],
@@ -916,7 +919,8 @@
     },
     {
       "userProfileId": 20504,
-      "email": "javier.moreno@empresa.com",
+      "email": "javier.moreno@soprasteria.com",
+      "password": "Javier@20504",
       "cvList": [
         20504
       ],
@@ -1185,7 +1189,8 @@
     },
     {
       "userProfileId": 20505,
-      "email": "ana.martinez@empresa.com",
+      "email": "ana.martinez@soprasteria.com",
+      "password": "Ana@20505",
       "cvList": [
         20505
       ],
@@ -1519,7 +1524,8 @@
     },
     {
       "userProfileId": 20506,
-      "email": "pablo.fernandez@empresa.com",
+      "email": "pablo.fernandez@soprasteria.com",
+      "password": "Pablo@20506",
       "cvList": [
         20506
       ],
@@ -1882,7 +1888,8 @@
     },
     {
       "userProfileId": 20507,
-      "email": "elena.torres@empresa.com",
+      "email": "elena.torres@soprasteria.com",
+      "password": "Elena@20507",
       "cvList": [
         20507
       ],
@@ -2297,7 +2304,8 @@
     },
     {
       "userProfileId": 20508,
-      "email": "miguel.alonso@empresa.com",
+      "email": "miguel.alonso@soprasteria.com",
+      "password": "Miguel@20508",
       "cvList": [
         20508
       ],
@@ -2468,7 +2476,8 @@
     },
     {
       "userProfileId": 20509,
-      "email": "sofia.ruiz@empresa.com",
+      "email": "sofia.ruiz@soprasteria.com",
+      "password": "Sofia@20509",
       "cvList": [
         20509
       ],
@@ -2694,7 +2703,8 @@
     },
     {
       "userProfileId": 20510,
-      "email": "roberto.diaz@empresa.com",
+      "email": "roberto.diaz@soprasteria.com",
+      "password": "Roberto@20510",
       "cvList": [
         20510
       ],
