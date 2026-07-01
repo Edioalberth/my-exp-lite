@@ -1,0 +1,2959 @@
+{
+  "paging": {
+    "page_number": 0,
+    "page_size": 10,
+    "total_number_of_records": 42,
+    "total_number_of_pages": 5,
+    "has_next_page": true,
+    "has_previous_page": false
+  },
+  "item_list": [
+    {
+      "userProfileId": 20501,
+      "email": "maria.lopez@empresa.com",
+      "cvList": [
+        20501
+      ],
+      "cvSelected": 20501,
+      "name": "María",
+      "surname": "LOPEZ MARTINEZ",
+      "agencyCode": "0801",
+      "agencyName": "Desarrollo Digital Norte",
+      "location": "BARCELONA DIAGONAL 200",
+      "profileList": [
+        {
+          "createdDate": 1690000000.0,
+          "modifiedDate": 1770000000.123,
+          "id": 21,
+          "name": "Backend Developer",
+          "nameEn": null,
+          "nameFr": null
+        },
+        {
+          "createdDate": 1690000000.0,
+          "modifiedDate": 1770000000.456,
+          "id": 29,
+          "name": "Solution architect",
+          "nameEn": null,
+          "nameFr": null
+        }
+      ],
+      "description": "Desarrolladora backend con 8 años de experiencia en microservicios y arquitecturas cloud-native. Especializada en Java y Kotlin con despliegues en AWS y GCP.",
+      "linkedIn": "https://es.linkedin.com/in/maria-lopez-martinez",
+      "employeeNumber": "200145",
+      "languages": [
+        "Español",
+        "Inglés",
+        "Catalán"
+      ],
+      "functionals": [
+        "Agile",
+        "SCRUM",
+        "DDD"
+      ],
+      "technologies": [
+        "Java ",
+        "Kotlin",
+        "Spring Boot",
+        "Docker",
+        "Kubernetes"
+      ],
+      "personalSkills": [
+        "Liderazgo técnico",
+        "Mentoring",
+        "Resolución de problemas"
+      ],
+      "percentageOfCvCompleted": 95.0,
+      "divisionName": "DIVISION Ingeniería Software (DIS)",
+      "divisionNumber": "081",
+      "professional-experience": [
+        {
+          "id": 2050100,
+          "company": "TechNova Iberia",
+          "startDate": "2024/01",
+          "endDate": "2025/10",
+          "projects": [
+            {
+              "id": 20501000,
+              "name": "Diseno de Plataforma de Integracion",
+              "functions": "Modelar arquitectura de servicios y dominios.\nDefinir estrategia de adopcion cloud y observabilidad.\nReducir complejidad tecnica en sistemas legacy.",
+              "role": "Solution architect",
+              "technologies": "Azure\nEvent Hub\nAPI Management\nPrometheus",
+              "startDate": "2024/01",
+              "endDate": "2025/10",
+              "client": {
+                "id": 20501,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 29,
+                  "name": "Solution architect"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050101,
+          "company": "FinCloud Systems",
+          "startDate": "2022/04",
+          "endDate": "2023/13",
+          "projects": [
+            {
+              "id": 20501001,
+              "name": "API Gateway de Canales Digitales",
+              "functions": "Definir y desarrollar microservicios orientados a dominio.\nAplicar patrones de resiliencia y trazabilidad distribuida.\nOptimizar tiempos de respuesta en operaciones criticas.",
+              "role": "Backend Developer",
+              "technologies": "Java\nKotlin\nSpring Boot\nPostgreSQL\nKafka\nDocker",
+              "startDate": "2022/04",
+              "endDate": "2023/13",
+              "client": {
+                "id": 20502,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 21,
+                  "name": "Backend Developer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050102,
+          "company": "DataWave Labs",
+          "startDate": "2020/07",
+          "endDate": "2021/16",
+          "projects": [
+            {
+              "id": 20501002,
+              "name": "Integracion de Sistemas",
+              "functions": "Implementar evolutivos de producto y refactorizaciones.\nAutomatizar tareas repetitivas del equipo.\nAsegurar entregas predecibles y estables.",
+              "role": "Software Engineer",
+              "technologies": "Python\nPostgreSQL\nDocker\nCI/CD",
+              "startDate": "2020/07",
+              "endDate": "2021/16",
+              "client": {
+                "id": 20503,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 120,
+                  "name": "Software Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050103,
+          "company": "CloudOps Madrid",
+          "startDate": "2018/10",
+          "endDate": "2019/19",
+          "projects": [
+            {
+              "id": 20501003,
+              "name": "Arquitectura de Solucion Omnicanal",
+              "functions": "Modelar arquitectura de servicios y dominios.\nDefinir estrategia de adopcion cloud y observabilidad.\nReducir complejidad tecnica en sistemas legacy.",
+              "role": "Solution architect",
+              "technologies": "Azure\nEvent Hub\nAPI Management\nPrometheus",
+              "startDate": "2018/10",
+              "endDate": "2019/19",
+              "client": {
+                "id": 20504,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 29,
+                  "name": "Solution architect"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050104,
+          "company": "Innova Digital",
+          "startDate": "2016/01",
+          "endDate": "2017/10",
+          "projects": [
+            {
+              "id": 20501004,
+              "name": "Motor de Pagos y Facturacion",
+              "functions": "Definir y desarrollar microservicios orientados a dominio.\nAplicar patrones de resiliencia y trazabilidad distribuida.\nOptimizar tiempos de respuesta en operaciones criticas.",
+              "role": "Backend Developer",
+              "technologies": "Java\nKotlin\nSpring Boot\nPostgreSQL\nKafka\nDocker",
+              "startDate": "2016/01",
+              "endDate": "2017/10",
+              "client": {
+                "id": 20505,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 21,
+                  "name": "Backend Developer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050105,
+          "company": "SecureBit Consulting",
+          "startDate": "2014/04",
+          "endDate": "2015/13",
+          "projects": [
+            {
+              "id": 20501005,
+              "name": "Refactorizacion de Servicios",
+              "functions": "Implementar evolutivos de producto y refactorizaciones.\nAutomatizar tareas repetitivas del equipo.\nAsegurar entregas predecibles y estables.",
+              "role": "Software Engineer",
+              "technologies": "Python\nPostgreSQL\nDocker\nCI/CD",
+              "startDate": "2014/04",
+              "endDate": "2015/13",
+              "client": {
+                "id": 20506,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 120,
+                  "name": "Software Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050106,
+          "company": "Nexa Platforms",
+          "startDate": "2012/07",
+          "endDate": "2013/16",
+          "projects": [
+            {
+              "id": 20501006,
+              "name": "Roadmap de Evolucion Tecnologica",
+              "functions": "Modelar arquitectura de servicios y dominios.\nDefinir estrategia de adopcion cloud y observabilidad.\nReducir complejidad tecnica en sistemas legacy.",
+              "role": "Solution architect",
+              "technologies": "Azure\nEvent Hub\nAPI Management\nPrometheus",
+              "startDate": "2012/07",
+              "endDate": "2013/16",
+              "client": {
+                "id": 20507,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 29,
+                  "name": "Solution architect"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        }
+      ],
+      "studies": [
+        {
+          "id": 21866,
+          "degreeName": "Doctorado en Inteligencia Artificial Aplicada",
+          "educationalCenter": "Universidad Politecnica de Madrid",
+          "specialization": null,
+          "studiesLevel": {
+            "id": 1,
+            "name": "Doctorado",
+            "name_fr": "Doctorat",
+            "name_en": "PhD",
+            "name_es": "Doctorado",
+            "isUniversityGrade": true
+          },
+          "finishDate": "2025/06",
+          "attachmentId": null
+        }
+      ],
+      "certifications": [
+        {
+          "id": 7301,
+          "certificateName": "AWS Certified Solutions Architect - Associate",
+          "center": null,
+          "acquireDate": "2024/09",
+          "expiredDate": "2027/09",
+          "sopraFinanced": false,
+          "registered": false,
+          "validated": true,
+          "attachmentId": null,
+          "partnerId": 1201,
+          "partnerName": "AWS",
+          "certificateName_es": "AWS Certified Solutions Architect - Associate",
+          "certificateName_fr": null,
+          "certificateName_en": null
+        },
+        {
+          "id": 7302,
+          "certificateName": "Microsoft Certified: Azure Solutions Architect Expert",
+          "center": "Online",
+          "acquireDate": "2025/04",
+          "expiredDate": null,
+          "sopraFinanced": false,
+          "registered": false,
+          "validated": true,
+          "attachmentId": null,
+          "partnerId": 14,
+          "partnerName": "MICROSOFT",
+          "certificateName_es": "Microsoft Certified: Azure Solutions Architect Expert",
+          "certificateName_fr": null,
+          "certificateName_en": null
+        }
+      ],
+      "courses": [
+        {
+          "educationalCenter": "Coursera",
+          "courseName": "Behaviour Driven Design for Backend Teams",
+          "finishDate": "2026/02",
+          "hoursAmount": 200.0,
+          "typology": "technical",
+          "attachmentId": null,
+          "id": 24900
+        }
+      ]
+    },
+    {
+      "userProfileId": 20502,
+      "email": "carlos.garcia@empresa.com",
+      "cvList": [
+        20502
+      ],
+      "cvSelected": 20502,
+      "name": "Carlos",
+      "surname": "GARCIA NAVARRO",
+      "agencyCode": "0802",
+      "agencyName": "Centro Excelencia Data",
+      "location": "MADRID CASTELLANA 120",
+      "profileList": [
+        {
+          "createdDate": 1685000000.0,
+          "modifiedDate": 1768000000.789,
+          "id": 7,
+          "name": "Data Engineer",
+          "nameEn": null,
+          "nameFr": null
+        }
+      ],
+      "description": "Data Engineer con experiencia en pipelines ETL, procesamiento en tiempo real y arquitecturas de datos en la nube. Certificado en Azure y Databricks.",
+      "linkedIn": "https://es.linkedin.com/in/carlos-garcia-navarro",
+      "employeeNumber": "200289",
+      "languages": [
+        "Español",
+        "Inglés"
+      ],
+      "functionals": [
+        "Data Governance",
+        "DataOps"
+      ],
+      "technologies": [
+        "Python",
+        "Spark",
+        "Databricks",
+        "Azure Data Factory",
+        "SQL"
+      ],
+      "personalSkills": [
+        "Pensamiento analítico",
+        "Comunicación",
+        "Trabajo en equipo"
+      ],
+      "percentageOfCvCompleted": 85.0,
+      "divisionName": "DIVISION Data & Analytics (DDA)",
+      "divisionNumber": "082",
+      "professional-experience": [
+        {
+          "id": 2050200,
+          "company": "FinCloud Systems",
+          "startDate": "2024/01",
+          "endDate": "2025/10",
+          "projects": [
+            {
+              "id": 20502000,
+              "name": "Data Mart de Negocio",
+              "functions": "Disenar pipelines batch y streaming para dominios de negocio.\nAplicar validaciones de calidad y linaje de datos.\nPublicar datasets certificados para analitica avanzada.",
+              "role": "Data Engineer",
+              "technologies": "Python\nSpark\nDatabricks\nSQL\nAzure Data Factory",
+              "startDate": "2024/01",
+              "endDate": "2025/10",
+              "client": {
+                "id": 20502,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 421,
+                "name": "Viajes",
+                "name_fr": "Voyages",
+                "name_en": "Travels",
+                "name_es": "Viajes",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 7,
+                  "name": "Data Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050201,
+          "company": "DataWave Labs",
+          "startDate": "2022/04",
+          "endDate": "2023/13",
+          "projects": [
+            {
+              "id": 20502001,
+              "name": "Core de Integraciones B2B",
+              "functions": "Implementar APIs REST y eventos asincronos para integracion entre sistemas.\nRefactorizar componentes legacy para mejorar mantenibilidad.\nAsegurar calidad con pruebas automatizadas de integracion.",
+              "role": "Backend Developer",
+              "technologies": "Java\nSpring Boot\nRedis\nMongoDB\nKubernetes",
+              "startDate": "2022/04",
+              "endDate": "2023/13",
+              "client": {
+                "id": 20503,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 421,
+                "name": "Viajes",
+                "name_fr": "Voyages",
+                "name_en": "Travels",
+                "name_es": "Viajes",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 21,
+                  "name": "Backend Developer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        }
+      ],
+      "studies": [
+        {
+          "id": 21865,
+          "degreeName": "Grado en Ingenieria Informatica",
+          "educationalCenter": "Universitat Politecnica de Catalunya",
+          "specialization": null,
+          "studiesLevel": {
+            "id": 4,
+            "name": "Grado",
+            "name_fr": "Licence (bac +4)",
+            "name_en": "University Degree",
+            "name_es": "Grado",
+            "isUniversityGrade": true
+          },
+          "finishDate": "2024/06",
+          "attachmentId": null
+        }
+      ],
+      "certifications": [
+        {
+          "id": 7311,
+          "certificateName": "Microsoft Certified: Azure Data Engineer Associate",
+          "center": "Online",
+          "acquireDate": "2024/03",
+          "expiredDate": null,
+          "sopraFinanced": false,
+          "registered": false,
+          "validated": true,
+          "attachmentId": null,
+          "partnerId": 14,
+          "partnerName": "MICROSOFT",
+          "certificateName_es": "Microsoft Certified: Azure Data Engineer Associate",
+          "certificateName_fr": null,
+          "certificateName_en": null
+        },
+        {
+          "id": 7312,
+          "certificateName": "AWS Certified Developer - Associate",
+          "center": null,
+          "acquireDate": "2024/11",
+          "expiredDate": "2027/11",
+          "sopraFinanced": false,
+          "registered": false,
+          "validated": true,
+          "attachmentId": null,
+          "partnerId": 1201,
+          "partnerName": "AWS",
+          "certificateName_es": "AWS Certified Developer - Associate",
+          "certificateName_fr": null,
+          "certificateName_en": null
+        }
+      ],
+      "courses": [
+        {
+          "educationalCenter": "Udemy",
+          "courseName": "Scrum Master for Distributed Software Projects",
+          "finishDate": "2025/04",
+          "hoursAmount": 180.0,
+          "typology": "methodology",
+          "attachmentId": null,
+          "id": 25000
+        },
+        {
+          "educationalCenter": "Liceo Frances",
+          "courseName": "Frances Tecnico para Desarrollo de Software",
+          "finishDate": "2026/04",
+          "hoursAmount": 300.0,
+          "typology": "languages",
+          "attachmentId": null,
+          "id": 25001
+        }
+      ]
+    },
+    {
+      "userProfileId": 20503,
+      "email": "laura.sanchez@empresa.com",
+      "cvList": [
+        20503
+      ],
+      "cvSelected": 20503,
+      "name": "Laura",
+      "surname": "SANCHEZ RUIZ",
+      "agencyCode": "0803",
+      "agencyName": "Transformación Digital Sur",
+      "location": "SEVILLA NERVION 45",
+      "profileList": [
+        {
+          "createdDate": 1687000000.0,
+          "modifiedDate": 1772000000.321,
+          "id": 19,
+          "name": "Frontend Developer",
+          "nameEn": null,
+          "nameFr": null
+        }
+      ],
+      "description": "Frontend developer especializada en Angular y React. Experiencia en diseño de sistemas de componentes y accesibilidad web (WCAG 2.1).",
+      "attachmentId": 15890,
+      "linkedIn": "https://es.linkedin.com/in/laura-sanchez-ruiz",
+      "employeeNumber": "200312",
+      "languages": [
+        "Español",
+        "Inglés",
+        "Francés"
+      ],
+      "functionals": [
+        "UX/UI",
+        "Agile",
+        "Design Systems"
+      ],
+      "technologies": [
+        "Angular",
+        "React",
+        "TypeScript",
+        "SASS",
+        "Storybook"
+      ],
+      "personalSkills": [
+        "Creatividad",
+        "Atención al detalle",
+        "Colaboración"
+      ],
+      "percentageOfCvCompleted": 100.0,
+      "divisionName": "DIVISION TERRITORIOS",
+      "divisionNumber": "116",
+      "professional-experience": [
+        {
+          "id": 2050300,
+          "company": "DataWave Labs",
+          "startDate": "2024/01",
+          "endDate": "2025/10",
+          "projects": [
+            {
+              "id": 20503000,
+              "name": "Integracion de Sistemas",
+              "functions": "Implementar evolutivos de producto y refactorizaciones.\nAutomatizar tareas repetitivas del equipo.\nAsegurar entregas predecibles y estables.",
+              "role": "Software Engineer",
+              "technologies": "Python\nPostgreSQL\nDocker\nCI/CD",
+              "startDate": "2024/01",
+              "endDate": "2025/10",
+              "client": {
+                "id": 20503,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 88,
+                "name": "Retail",
+                "name_fr": "Distribution",
+                "name_en": "Retail",
+                "name_es": "Retail",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 120,
+                  "name": "Software Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050301,
+          "company": "CloudOps Madrid",
+          "startDate": "2022/04",
+          "endDate": "2023/13",
+          "projects": [
+            {
+              "id": 20503001,
+              "name": "Plataforma de Servicios de Cliente",
+              "functions": "Disenar contratos de servicio y politicas de versionado.\nCoordinar despliegues backend con equipos DevOps.\nReducir deuda tecnica en modulos core.",
+              "role": "Backend Developer",
+              "technologies": "Kotlin\nMicronaut\nPostgreSQL\nRabbitMQ\nOpenAPI",
+              "startDate": "2022/04",
+              "endDate": "2023/13",
+              "client": {
+                "id": 20504,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 88,
+                "name": "Retail",
+                "name_fr": "Distribution",
+                "name_en": "Retail",
+                "name_es": "Retail",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 21,
+                  "name": "Backend Developer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050302,
+          "company": "Innova Digital",
+          "startDate": "2020/07",
+          "endDate": "2021/16",
+          "projects": [
+            {
+              "id": 20503002,
+              "name": "Experiencia Omnicanal de Clientes",
+              "functions": "Construir interfaces accesibles y reutilizables con enfoque UX.\nMejorar rendimiento de carga y navegacion en SPA.\nIntegrar analitica de uso para toma de decisiones de producto.",
+              "role": "Frontend Developer",
+              "technologies": "Angular\nReact\nTypeScript\nSASS\nStorybook",
+              "startDate": "2020/07",
+              "endDate": "2021/16",
+              "client": {
+                "id": 20505,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 88,
+                "name": "Retail",
+                "name_fr": "Distribution",
+                "name_en": "Retail",
+                "name_es": "Retail",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 19,
+                  "name": "Frontend Developer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        }
+      ],
+      "studies": [
+        {
+          "id": 19451,
+          "degreeName": "Ingenieria Tecnica en Informatica de Gestion",
+          "educationalCenter": "Universidad de Sevilla",
+          "specialization": null,
+          "studiesLevel": {
+            "id": 5,
+            "name": "Diplomatura",
+            "name_fr": "Licence (bac +3)",
+            "name_en": "Bachelor’s Degree",
+            "name_es": "Diplomatura",
+            "isUniversityGrade": true
+          },
+          "finishDate": "1999/09",
+          "attachmentId": 25558
+        }
+      ],
+      "certifications": [
+        {
+          "id": 7321,
+          "certificateName": "Microsoft Certified: Azure Developer Associate",
+          "center": "Online",
+          "acquireDate": "2024/08",
+          "expiredDate": null,
+          "sopraFinanced": false,
+          "registered": false,
+          "validated": true,
+          "attachmentId": null,
+          "partnerId": 14,
+          "partnerName": "MICROSOFT",
+          "certificateName_es": "Microsoft Certified: Azure Developer Associate",
+          "certificateName_fr": null,
+          "certificateName_en": null
+        }
+      ],
+      "courses": [
+        {
+          "educationalCenter": "Liceo Frances",
+          "courseName": "Comunicacion Tecnica en Frances para Equipos IT",
+          "finishDate": "2026/04",
+          "hoursAmount": 300.0,
+          "typology": "languages",
+          "attachmentId": null,
+          "id": 25100
+        },
+        {
+          "educationalCenter": "Universidad Politecnica Burgos",
+          "courseName": "Administracion Avanzada de Bases de Datos SQL",
+          "finishDate": "2023/01",
+          "hoursAmount": 220.0,
+          "typology": "technical",
+          "attachmentId": null,
+          "id": 25101
+        },
+        {
+          "educationalCenter": "Platzi",
+          "courseName": "Arquitectura de Microservicios con Domain-Driven Design",
+          "finishDate": "2024/11",
+          "hoursAmount": 120.0,
+          "typology": "technical",
+          "attachmentId": null,
+          "id": 25102
+        }
+      ]
+    },
+    {
+      "userProfileId": 20504,
+      "email": "javier.moreno@empresa.com",
+      "cvList": [
+        20504
+      ],
+      "cvSelected": 20504,
+      "name": "Javier",
+      "surname": "MORENO BLANCO",
+      "agencyCode": "0804",
+      "agencyName": "Ciberseguridad Corporativa",
+      "location": "MADRID MANOTERAS 48",
+      "profileList": [
+        {
+          "createdDate": 1686000000.0,
+          "modifiedDate": 1771000000.654,
+          "id": 15,
+          "name": "Security Engineer",
+          "nameEn": null,
+          "nameFr": null
+        }
+      ],
+      "description": "Ingeniero de seguridad con certificaciones CISSP y CEH. Experiencia en pentesting, análisis de vulnerabilidades y diseño de arquitecturas seguras.",
+      "linkedIn": "https://es.linkedin.com/in/javier-moreno-blanco",
+      "employeeNumber": "200478",
+      "languages": [
+        "Español",
+        "Inglés"
+      ],
+      "functionals": [
+        "ISO 27001",
+        "OWASP",
+        "Zero Trust"
+      ],
+      "technologies": [
+        "Burp Suite",
+        "Nessus",
+        "Splunk",
+        "Python",
+        "Terraform"
+      ],
+      "personalSkills": [
+        "Pensamiento crítico",
+        "Rigor",
+        "Proactividad"
+      ],
+      "percentageOfCvCompleted": 90.0,
+      "divisionName": "DIVISION Digital Platform Service (DPS)",
+      "divisionNumber": "093",
+      "professional-experience": [
+        {
+          "id": 2050400,
+          "company": "CloudOps Madrid",
+          "startDate": "2024/01",
+          "endDate": "2025/10",
+          "projects": [
+            {
+              "id": 20504000,
+              "name": "Pipeline CI CD Corporativo",
+              "functions": "Integrar seguridad y compliance en flujo de entrega.\nOptimizar observabilidad full-stack y alertado.\nReducir MTTR y errores recurrentes.",
+              "role": "DevOps Engineer",
+              "technologies": "Jenkins\nAnsible\nKubernetes\nELK",
+              "startDate": "2024/01",
+              "endDate": "2025/10",
+              "client": {
+                "id": 20504,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 1,
+                "name": "Banca",
+                "name_fr": "Banque",
+                "name_en": "Banking",
+                "name_es": "Banca",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 140,
+                  "name": "DevOps Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050401,
+          "company": "Innova Digital",
+          "startDate": "2022/04",
+          "endDate": "2023/13",
+          "projects": [
+            {
+              "id": 20504001,
+              "name": "Deteccion y Respuesta SIEM",
+              "functions": "Definir controles de seguridad para SDLC y despliegues cloud.\nRealizar analisis de vulnerabilidades y planes de mitigacion.\nFortalecer capacidad de deteccion y respuesta ante incidentes.",
+              "role": "Security Engineer",
+              "technologies": "Burp Suite\nNessus\nSplunk\nPython\nTerraform",
+              "startDate": "2022/04",
+              "endDate": "2023/13",
+              "client": {
+                "id": 20505,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 1,
+                "name": "Banca",
+                "name_fr": "Banque",
+                "name_en": "Banking",
+                "name_es": "Banca",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 15,
+                  "name": "Security Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050402,
+          "company": "SecureBit Consulting",
+          "startDate": "2020/07",
+          "endDate": "2021/16",
+          "projects": [
+            {
+              "id": 20504002,
+              "name": "Gobierno Tecnologico",
+              "functions": "Disenar roadmap de modernizacion y evolucion tecnologica.\nEvaluar alternativas de arquitectura en coste/riesgo/valor.\nAlinear plataforma con necesidades de negocio.",
+              "role": "Architect",
+              "technologies": "TOGAF\nArchiMate\nTerraform\nKubernetes",
+              "startDate": "2020/07",
+              "endDate": "2021/16",
+              "client": {
+                "id": 20506,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 1,
+                "name": "Banca",
+                "name_fr": "Banque",
+                "name_en": "Banking",
+                "name_es": "Banca",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 202,
+                  "name": "Architect"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050403,
+          "company": "Nexa Platforms",
+          "startDate": "2018/10",
+          "endDate": "2019/19",
+          "projects": [
+            {
+              "id": 20504003,
+              "name": "DevSecOps en Plataformas Cloud",
+              "functions": "Integrar seguridad y compliance en flujo de entrega.\nOptimizar observabilidad full-stack y alertado.\nReducir MTTR y errores recurrentes.",
+              "role": "DevOps Engineer",
+              "technologies": "Jenkins\nAnsible\nKubernetes\nELK",
+              "startDate": "2018/10",
+              "endDate": "2019/19",
+              "client": {
+                "id": 20507,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 1,
+                "name": "Banca",
+                "name_fr": "Banque",
+                "name_en": "Banking",
+                "name_es": "Banca",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 140,
+                  "name": "DevOps Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        }
+      ],
+      "studies": [
+        {
+          "id": 21866,
+          "degreeName": "Doctorado en Ingenieria del Software",
+          "educationalCenter": "Universidad Carlos III de Madrid",
+          "specialization": null,
+          "studiesLevel": {
+            "id": 1,
+            "name": "Doctorado",
+            "name_fr": "Doctorat",
+            "name_en": "PhD",
+            "name_es": "Doctorado",
+            "isUniversityGrade": true
+          },
+          "finishDate": "2025/06",
+          "attachmentId": null
+        }
+      ],
+      "certifications": [
+        {
+          "id": 7331,
+          "certificateName": "Cisco Certified CyberOps Associate",
+          "center": "Online",
+          "acquireDate": "2024/10",
+          "expiredDate": "2027/10",
+          "sopraFinanced": false,
+          "registered": false,
+          "validated": true,
+          "attachmentId": null,
+          "partnerId": 41,
+          "partnerName": "CISCO",
+          "certificateName_es": "Cisco Certified CyberOps Associate",
+          "certificateName_fr": null,
+          "certificateName_en": null
+        }
+      ],
+      "courses": []
+    },
+    {
+      "userProfileId": 20505,
+      "email": "ana.martinez@empresa.com",
+      "cvList": [
+        20505
+      ],
+      "cvSelected": 20505,
+      "name": "Ana",
+      "surname": "MARTINEZ GONZALEZ",
+      "agencyCode": "0805",
+      "agencyName": "Consultoría Estratégica TI",
+      "location": "VALENCIA COLÓN 30",
+      "profileList": [
+        {
+          "createdDate": 1688000000.0,
+          "modifiedDate": 1773000000.111,
+          "id": 38,
+          "name": "Project Manager / Service Manager",
+          "nameEn": null,
+          "nameFr": null
+        },
+        {
+          "createdDate": 1688000000.0,
+          "modifiedDate": 1773000000.222,
+          "id": 53,
+          "name": "IT Analyst",
+          "nameEn": null,
+          "nameFr": null
+        }
+      ],
+      "description": "Project Manager con 12 años de experiencia liderando programas de transformación digital. Certificada PMP y SAFe Program Consultant.",
+      "employeeNumber": "200567",
+      "languages": [
+        "Español",
+        "Inglés",
+        "Portugués"
+      ],
+      "functionals": [
+        "SAFe",
+        "Agile",
+        "Gestión de Proyectos",
+        "ITIL",
+        "PMI"
+      ],
+      "technologies": [
+        "Jira",
+        "Confluence",
+        "Microsoft Project",
+        "Power BI"
+      ],
+      "personalSkills": [
+        "Liderazgo",
+        "Negociación",
+        "Visión estratégica",
+        "Gestión de Equipos"
+      ],
+      "percentageOfCvCompleted": 100.0,
+      "divisionName": "DIVISION AAPP -- RETAIL",
+      "divisionNumber": "140",
+      "professional-experience": [
+        {
+          "id": 2050500,
+          "company": "Innova Digital",
+          "startDate": "2024/01",
+          "endDate": "2025/10",
+          "projects": [
+            {
+              "id": 20505000,
+              "name": "PMO de Modernizacion TI",
+              "functions": "Definir roadmap de programa y plan de releases trimestrales.\nGestionar alcance, riesgos y dependencias multi-equipo.\nAlinear objetivos de negocio con capacidades tecnicas.",
+              "role": "Project Manager",
+              "technologies": "Jira\nConfluence\nMicrosoft Project\nPower BI",
+              "startDate": "2024/01",
+              "endDate": "2025/10",
+              "client": {
+                "id": 20505,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 90,
+                "name": "Administracion Publica",
+                "name_fr": "Administration",
+                "name_en": "Public Administration",
+                "name_es": "Administracion Publica",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 38,
+                  "name": "Project Manager"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050501,
+          "company": "SecureBit Consulting",
+          "startDate": "2022/04",
+          "endDate": "2023/13",
+          "projects": [
+            {
+              "id": 20505001,
+              "name": "Modelo de Soporte 24x7",
+              "functions": "Definir modelo operativo para servicios gestionados.\nAcompanhar transiciones de conocimiento entre equipos.\nImplantar indicadores de calidad de servicio.",
+              "role": "Service Manager",
+              "technologies": "ServiceNow\nJira\nConfluence\nKibana",
+              "startDate": "2022/04",
+              "endDate": "2023/13",
+              "client": {
+                "id": 20506,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 90,
+                "name": "Administracion Publica",
+                "name_fr": "Administration",
+                "name_en": "Public Administration",
+                "name_es": "Administracion Publica",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 38,
+                  "name": "Service Manager"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050502,
+          "company": "Nexa Platforms",
+          "startDate": "2020/07",
+          "endDate": "2021/16",
+          "projects": [
+            {
+              "id": 20505002,
+              "name": "Integracion de Sistemas",
+              "functions": "Analizar incidencias y proponer mejoras de arquitectura.\nOptimizar rendimiento de componentes criticos.\nDocumentar decisiones tecnicas relevantes.",
+              "role": "Coach",
+              "technologies": "TypeScript\nNode.js\nMongoDB\nKubernetes",
+              "startDate": "2020/07",
+              "endDate": "2021/16",
+              "client": {
+                "id": 20507,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 90,
+                "name": "Administracion Publica",
+                "name_fr": "Administration",
+                "name_en": "Public Administration",
+                "name_es": "Administracion Publica",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 120,
+                  "name": "Coach"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050503,
+          "company": "Iberia Software House",
+          "startDate": "2018/10",
+          "endDate": "2019/19",
+          "projects": [
+            {
+              "id": 20505003,
+              "name": "Transformacion Digital Multipaís",
+              "functions": "Definir roadmap de programa y plan de releases trimestrales.\nGestionar alcance, riesgos y dependencias multi-equipo.\nAlinear objetivos de negocio con capacidades tecnicas.",
+              "role": "Project Manager",
+              "technologies": "Jira\nConfluence\nMicrosoft Project\nPower BI",
+              "startDate": "2018/10",
+              "endDate": "2019/19",
+              "client": {
+                "id": 20508,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 90,
+                "name": "Administracion Publica",
+                "name_fr": "Administration",
+                "name_en": "Public Administration",
+                "name_es": "Administracion Publica",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 38,
+                  "name": "Project Manager"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050504,
+          "company": "Altair Technology",
+          "startDate": "2016/01",
+          "endDate": "2017/10",
+          "projects": [
+            {
+              "id": 20505004,
+              "name": "Mejora Continua de Operaciones",
+              "functions": "Definir modelo operativo para servicios gestionados.\nAcompanhar transiciones de conocimiento entre equipos.\nImplantar indicadores de calidad de servicio.",
+              "role": "Service Manager",
+              "technologies": "ServiceNow\nJira\nConfluence\nKibana",
+              "startDate": "2016/01",
+              "endDate": "2017/10",
+              "client": {
+                "id": 20509,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 90,
+                "name": "Administracion Publica",
+                "name_fr": "Administration",
+                "name_en": "Public Administration",
+                "name_es": "Administracion Publica",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 38,
+                  "name": "Service Manager"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        }
+      ],
+      "studies": [
+        {
+          "id": 21865,
+          "degreeName": "Grado en Ingenieria del Software",
+          "educationalCenter": "Universitat Politecnica de Valencia",
+          "specialization": null,
+          "studiesLevel": {
+            "id": 4,
+            "name": "Grado",
+            "name_fr": "Licence (bac +4)",
+            "name_en": "University Degree",
+            "name_es": "Grado",
+            "isUniversityGrade": true
+          },
+          "finishDate": "2024/06",
+          "attachmentId": null
+        }
+      ],
+      "certifications": [
+        {
+          "id": 7341,
+          "certificateName": "Microsoft Certified: Azure Fundamentals",
+          "center": "Online",
+          "acquireDate": "2023/11",
+          "expiredDate": null,
+          "sopraFinanced": false,
+          "registered": false,
+          "validated": true,
+          "attachmentId": null,
+          "partnerId": 14,
+          "partnerName": "MICROSOFT",
+          "certificateName_es": "Microsoft Certified: Azure Fundamentals",
+          "certificateName_fr": null,
+          "certificateName_en": null
+        }
+      ],
+      "courses": [
+        {
+          "educationalCenter": "Platzi",
+          "courseName": "Diseno de APIs REST Seguras en Java",
+          "finishDate": "2024/11",
+          "hoursAmount": 120.0,
+          "typology": "technical",
+          "attachmentId": null,
+          "id": 25300
+        }
+      ]
+    },
+    {
+      "userProfileId": 20506,
+      "email": "pablo.fernandez@empresa.com",
+      "cvList": [
+        20506
+      ],
+      "cvSelected": 20506,
+      "name": "Pablo",
+      "surname": "FERNANDEZ ROMERO",
+      "agencyCode": "0806",
+      "agencyName": "Infraestructura Cloud",
+      "location": "BILBAO GRAN VIA 15",
+      "profileList": [
+        {
+          "createdDate": 1689000000.0,
+          "modifiedDate": 1774000000.333,
+          "id": 20,
+          "name": "Cloud Systems Administrator",
+          "nameEn": null,
+          "nameFr": null
+        }
+      ],
+      "description": "SRE/DevOps con foco en automatización de infraestructura y observabilidad. Experiencia en entornos multi-cloud con alta disponibilidad.",
+      "attachmentId": 16200,
+      "linkedIn": "https://es.linkedin.com/in/pablo-fernandez-romero",
+      "employeeNumber": "200690",
+      "languages": [
+        "Español",
+        "Inglés"
+      ],
+      "functionals": [
+        "SRE",
+        "DevOps",
+        "GitOps"
+      ],
+      "technologies": [
+        "AWS",
+        "Terraform",
+        "Ansible",
+        "Prometheus",
+        "Grafana",
+        "ArgoCD"
+      ],
+      "personalSkills": [
+        "Automatización",
+        "Resiliencia",
+        "Documentación"
+      ],
+      "percentageOfCvCompleted": 85.0,
+      "divisionName": "DIVISION Digital Platform Service (DPS)",
+      "divisionNumber": "093",
+      "professional-experience": [
+        {
+          "id": 2050600,
+          "company": "SecureBit Consulting",
+          "startDate": "2024/01",
+          "endDate": "2025/10",
+          "projects": [
+            {
+              "id": 20506000,
+              "name": "Automatizacion de Entornos",
+              "functions": "Definir SLI/SLO y procesos de respuesta a incidentes.\nAutomatizar remediaciones y runbooks operativos.\nAumentar confiabilidad de servicios en produccion.",
+              "role": "DevOps Engineer",
+              "technologies": "GitHub Actions\nDocker\nHelm\nDatadog",
+              "startDate": "2024/01",
+              "endDate": "2025/10",
+              "client": {
+                "id": 20506,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 140,
+                  "name": "DevOps Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050601,
+          "company": "Nexa Platforms",
+          "startDate": "2022/04",
+          "endDate": "2023/13",
+          "projects": [
+            {
+              "id": 20506001,
+              "name": "Observabilidad Full Stack",
+              "functions": "Integrar seguridad y compliance en flujo de entrega.\nOptimizar observabilidad full-stack y alertado.\nReducir MTTR y errores recurrentes.",
+              "role": "SRE",
+              "technologies": "Jenkins\nAnsible\nKubernetes\nELK",
+              "startDate": "2022/04",
+              "endDate": "2023/13",
+              "client": {
+                "id": 20507,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 166,
+                  "name": "SRE"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050602,
+          "company": "Iberia Software House",
+          "startDate": "2020/07",
+          "endDate": "2021/16",
+          "projects": [
+            {
+              "id": 20506002,
+              "name": "Automatizacion IaC Multi-Cloud",
+              "functions": "Automatizar provisionamiento de infraestructura como codigo.\nEstandarizar despliegues en entornos multi-cloud.\nReforzar seguridad y observabilidad de plataforma.",
+              "role": "Cloud Systems Administrator",
+              "technologies": "AWS\nTerraform\nAnsible\nPrometheus\nGrafana\nArgoCD",
+              "startDate": "2020/07",
+              "endDate": "2021/16",
+              "client": {
+                "id": 20508,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 20,
+                  "name": "Cloud Systems Administrator"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050603,
+          "company": "Altair Technology",
+          "startDate": "2018/10",
+          "endDate": "2019/19",
+          "projects": [
+            {
+              "id": 20506003,
+              "name": "Estandarizacion de Despliegues",
+              "functions": "Definir SLI/SLO y procesos de respuesta a incidentes.\nAutomatizar remediaciones y runbooks operativos.\nAumentar confiabilidad de servicios en produccion.",
+              "role": "DevOps Engineer",
+              "technologies": "GitHub Actions\nDocker\nHelm\nDatadog",
+              "startDate": "2018/10",
+              "endDate": "2019/19",
+              "client": {
+                "id": 20509,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 140,
+                  "name": "DevOps Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050604,
+          "company": "Sopra Steria",
+          "startDate": "2016/01",
+          "endDate": "2017/10",
+          "projects": [
+            {
+              "id": 20506004,
+              "name": "Capacidad y Performance de Plataforma",
+              "functions": "Integrar seguridad y compliance en flujo de entrega.\nOptimizar observabilidad full-stack y alertado.\nReducir MTTR y errores recurrentes.",
+              "role": "SRE",
+              "technologies": "Jenkins\nAnsible\nKubernetes\nELK",
+              "startDate": "2016/01",
+              "endDate": "2017/10",
+              "client": {
+                "id": 20510,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 166,
+                  "name": "SRE"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050605,
+          "company": "TechNova Iberia",
+          "startDate": "2014/04",
+          "endDate": "2015/13",
+          "projects": [
+            {
+              "id": 20506005,
+              "name": "Confiabilidad de Infraestructura",
+              "functions": "Automatizar provisionamiento de infraestructura como codigo.\nEstandarizar despliegues en entornos multi-cloud.\nReforzar seguridad y observabilidad de plataforma.",
+              "role": "Cloud Systems Administrator",
+              "technologies": "AWS\nTerraform\nAnsible\nPrometheus\nGrafana\nArgoCD",
+              "startDate": "2014/04",
+              "endDate": "2015/13",
+              "client": {
+                "id": 20511,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 20,
+                  "name": "Cloud Systems Administrator"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        }
+      ],
+      "studies": [
+        {
+          "id": 19451,
+          "degreeName": "Diplomatura en Sistemas de Informacion",
+          "educationalCenter": "Universidad Nacional de Educacion a Distancia",
+          "specialization": null,
+          "studiesLevel": {
+            "id": 5,
+            "name": "Diplomatura",
+            "name_fr": "Licence (bac +3)",
+            "name_en": "Bachelor’s Degree",
+            "name_es": "Diplomatura",
+            "isUniversityGrade": true
+          },
+          "finishDate": "1999/09",
+          "attachmentId": 25558
+        }
+      ],
+      "certifications": [],
+      "courses": [
+        {
+          "educationalCenter": "EF English Live",
+          "courseName": "English for Software Requirements and User Stories",
+          "finishDate": "2025/09",
+          "hoursAmount": 90.0,
+          "typology": "languages",
+          "attachmentId": null,
+          "id": 25400
+        },
+        {
+          "educationalCenter": "Scrum.org",
+          "courseName": "Professional Scrum Developer with CI CD Practices",
+          "finishDate": "2024/06",
+          "hoursAmount": 60.0,
+          "typology": "methodology",
+          "attachmentId": null,
+          "id": 25401
+        }
+      ]
+    },
+    {
+      "userProfileId": 20507,
+      "email": "elena.torres@empresa.com",
+      "cvList": [
+        20507
+      ],
+      "cvSelected": 20507,
+      "name": "Elena",
+      "surname": "TORRES CASTILLO",
+      "agencyCode": "0807",
+      "agencyName": "Calidad y Testing",
+      "location": "MADRID MANOTERAS 48",
+      "profileList": [
+        {
+          "createdDate": 1691000000.0,
+          "modifiedDate": 1775000000.444,
+          "id": 12,
+          "name": "QA Engineer",
+          "nameEn": null,
+          "nameFr": null
+        }
+      ],
+      "description": "QA Engineer con experiencia en automatización de pruebas E2E y de rendimiento. Defensora del shift-left testing y la calidad integrada en el ciclo de desarrollo.",
+      "employeeNumber": "200734",
+      "languages": [
+        "Español",
+        "Inglés"
+      ],
+      "functionals": [
+        "Agile",
+        "BDD",
+        "TDD",
+        "Pruebas funcionales"
+      ],
+      "technologies": [
+        "Selenium WebDriver",
+        "Cypress",
+        "JMeter",
+        "Postman",
+        "Java "
+      ],
+      "personalSkills": [
+        "Meticulosidad",
+        "Comunicación",
+        "Pensamiento crítico"
+      ],
+      "percentageOfCvCompleted": 80.0,
+      "divisionName": "CENTRE DE SERVICES ESPAGNE",
+      "divisionNumber": "040",
+      "professional-experience": [
+        {
+          "id": 2050700,
+          "company": "Nexa Platforms",
+          "startDate": "2024/01",
+          "endDate": "2025/10",
+          "projects": [
+            {
+              "id": 20507000,
+              "name": "Framework de Componentes Corporativo",
+              "functions": "Optimizar experiencia mobile-first y compatibilidad cross-browser.\nReducir incidencias visuales mediante testing automatizado.\nColaborar con backend para contratos API robustos.",
+              "role": "Frontend Developer",
+              "technologies": "React\nTypeScript\nRedux\nVite\nPlaywright",
+              "startDate": "2024/01",
+              "endDate": "2025/10",
+              "client": {
+                "id": 20507,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 55,
+                "name": "Salud",
+                "name_fr": "Sante",
+                "name_en": "Healthcare",
+                "name_es": "Salud",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 19,
+                  "name": "Frontend Developer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050701,
+          "company": "Iberia Software House",
+          "startDate": "2022/04",
+          "endDate": "2023/13",
+          "projects": [
+            {
+              "id": 20507001,
+              "name": "Calidad Continua E2E",
+              "functions": "Disenar estrategia de pruebas funcionales y E2E.\nIntegrar automatizacion en CI/CD para prevenir regresiones.\nElevar cobertura en flujos de negocio criticos.",
+              "role": "QA Engineer",
+              "technologies": "Selenium WebDriver\nCypress\nJMeter\nPostman\nJava",
+              "startDate": "2022/04",
+              "endDate": "2023/13",
+              "client": {
+                "id": 20508,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 55,
+                "name": "Salud",
+                "name_fr": "Sante",
+                "name_en": "Healthcare",
+                "name_es": "Salud",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 12,
+                  "name": "QA Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050702,
+          "company": "Altair Technology",
+          "startDate": "2020/07",
+          "endDate": "2021/16",
+          "projects": [
+            {
+              "id": 20507002,
+              "name": "Mejoras de Producto Digital",
+              "functions": "Implementar evolutivos de producto y refactorizaciones.\nAutomatizar tareas repetitivas del equipo.\nAsegurar entregas predecibles y estables.",
+              "role": "Software Engineer",
+              "technologies": "Python\nPostgreSQL\nDocker\nCI/CD",
+              "startDate": "2020/07",
+              "endDate": "2021/16",
+              "client": {
+                "id": 20509,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 55,
+                "name": "Salud",
+                "name_fr": "Sante",
+                "name_en": "Healthcare",
+                "name_es": "Salud",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 120,
+                  "name": "Software Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050703,
+          "company": "Sopra Steria",
+          "startDate": "2018/10",
+          "endDate": "2019/19",
+          "projects": [
+            {
+              "id": 20507003,
+              "name": "App de Operaciones Digitales",
+              "functions": "Optimizar experiencia mobile-first y compatibilidad cross-browser.\nReducir incidencias visuales mediante testing automatizado.\nColaborar con backend para contratos API robustos.",
+              "role": "Frontend Developer",
+              "technologies": "React\nTypeScript\nRedux\nVite\nPlaywright",
+              "startDate": "2018/10",
+              "endDate": "2019/19",
+              "client": {
+                "id": 20510,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 55,
+                "name": "Salud",
+                "name_fr": "Sante",
+                "name_en": "Healthcare",
+                "name_es": "Salud",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 19,
+                  "name": "Frontend Developer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050704,
+          "company": "TechNova Iberia",
+          "startDate": "2016/01",
+          "endDate": "2017/10",
+          "projects": [
+            {
+              "id": 20507004,
+              "name": "Validacion Funcional de Releases",
+              "functions": "Disenar estrategia de pruebas funcionales y E2E.\nIntegrar automatizacion en CI/CD para prevenir regresiones.\nElevar cobertura en flujos de negocio criticos.",
+              "role": "QA Engineer",
+              "technologies": "Selenium WebDriver\nCypress\nJMeter\nPostman\nJava",
+              "startDate": "2016/01",
+              "endDate": "2017/10",
+              "client": {
+                "id": 20511,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 55,
+                "name": "Salud",
+                "name_fr": "Sante",
+                "name_en": "Healthcare",
+                "name_es": "Salud",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 12,
+                  "name": "QA Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050705,
+          "company": "FinCloud Systems",
+          "startDate": "2014/04",
+          "endDate": "2015/13",
+          "projects": [
+            {
+              "id": 20507005,
+              "name": "Evolutivo de Plataforma Corporativa",
+              "functions": "Implementar evolutivos de producto y refactorizaciones.\nAutomatizar tareas repetitivas del equipo.\nAsegurar entregas predecibles y estables.",
+              "role": "Software Engineer",
+              "technologies": "Python\nPostgreSQL\nDocker\nCI/CD",
+              "startDate": "2014/04",
+              "endDate": "2015/13",
+              "client": {
+                "id": 20512,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 55,
+                "name": "Salud",
+                "name_fr": "Sante",
+                "name_en": "Healthcare",
+                "name_es": "Salud",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 120,
+                  "name": "Software Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050706,
+          "company": "DataWave Labs",
+          "startDate": "2012/07",
+          "endDate": "2013/16",
+          "projects": [
+            {
+              "id": 20507006,
+              "name": "Experiencia Omnicanal de Clientes",
+              "functions": "Optimizar experiencia mobile-first y compatibilidad cross-browser.\nReducir incidencias visuales mediante testing automatizado.\nColaborar con backend para contratos API robustos.",
+              "role": "Frontend Developer",
+              "technologies": "React\nTypeScript\nRedux\nVite\nPlaywright",
+              "startDate": "2012/07",
+              "endDate": "2013/16",
+              "client": {
+                "id": 20513,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 55,
+                "name": "Salud",
+                "name_fr": "Sante",
+                "name_en": "Healthcare",
+                "name_es": "Salud",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 19,
+                  "name": "Frontend Developer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        }
+      ],
+      "studies": [
+        {
+          "id": 21866,
+          "degreeName": "Doctorado en Arquitecturas Cloud Nativas",
+          "educationalCenter": "Universidad Complutense de Madrid",
+          "specialization": null,
+          "studiesLevel": {
+            "id": 1,
+            "name": "Doctorado",
+            "name_fr": "Doctorat",
+            "name_en": "PhD",
+            "name_es": "Doctorado",
+            "isUniversityGrade": true
+          },
+          "finishDate": "2025/06",
+          "attachmentId": null
+        }
+      ],
+      "certifications": [],
+      "courses": [
+        {
+          "educationalCenter": "Scrum.org",
+          "courseName": "Scrum Metrics and Agile Delivery Forecasting",
+          "finishDate": "2024/06",
+          "hoursAmount": 60.0,
+          "typology": "methodology",
+          "attachmentId": null,
+          "id": 25500
+        },
+        {
+          "educationalCenter": "edX",
+          "courseName": "Clean Code Refactoring Patterns in Java",
+          "finishDate": "2024/03",
+          "hoursAmount": 80.0,
+          "typology": "technical",
+          "attachmentId": null,
+          "id": 25501
+        },
+        {
+          "educationalCenter": "OpenWebinars",
+          "courseName": "DevOps para Equipos Agile en Entornos Cloud",
+          "finishDate": "2025/01",
+          "hoursAmount": 70.0,
+          "typology": "methodology",
+          "attachmentId": null,
+          "id": 25502
+        }
+      ]
+    },
+    {
+      "userProfileId": 20508,
+      "email": "miguel.alonso@empresa.com",
+      "cvList": [
+        20508
+      ],
+      "cvSelected": 20508,
+      "name": "Miguel",
+      "surname": "ALONSO VEGA",
+      "agencyCode": "0808",
+      "agencyName": "Innovación y Labs",
+      "location": "BARCELONA CASANOVA 22",
+      "profileList": [
+        {
+          "createdDate": 1692000000.0,
+          "modifiedDate": 1776000000.555,
+          "id": 21,
+          "name": "Backend Developer",
+          "nameEn": null,
+          "nameFr": null
+        },
+        {
+          "createdDate": 1692000000.0,
+          "modifiedDate": 1776000000.666,
+          "id": 7,
+          "name": "Data Engineer",
+          "nameEn": null,
+          "nameFr": null
+        }
+      ],
+      "description": "Fullstack developer con perfil híbrido backend/data. Experiencia en diseño de APIs RESTful, procesamiento de eventos y MLOps básico.",
+      "linkedIn": "https://es.linkedin.com/in/miguel-alonso-vega",
+      "employeeNumber": "200856",
+      "languages": [
+        "Español",
+        "Inglés",
+        "Alemán"
+      ],
+      "functionals": [
+        "DDD",
+        "Event-Driven Architecture",
+        "SCRUM"
+      ],
+      "technologies": [
+        "Java ",
+        "Python",
+        "Kafka",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "personalSkills": [
+        "Curiosidad",
+        "Adaptación",
+        "Aprendizaje continuo"
+      ],
+      "percentageOfCvCompleted": 90.0,
+      "divisionName": "DIVISION CATALUÑA",
+      "divisionNumber": "094",
+      "professional-experience": [
+        {
+          "id": 2050800,
+          "company": "Iberia Software House",
+          "startDate": "2024/01",
+          "endDate": "2025/10",
+          "projects": [
+            {
+              "id": 20508000,
+              "name": "Plataforma de Servicios de Cliente",
+              "functions": "Definir y desarrollar microservicios orientados a dominio.\nAplicar patrones de resiliencia y trazabilidad distribuida.\nOptimizar tiempos de respuesta en operaciones criticas.",
+              "role": "Backend Developer",
+              "technologies": "Java\nKotlin\nSpring Boot\nPostgreSQL\nKafka\nDocker",
+              "startDate": "2024/01",
+              "endDate": "2025/10",
+              "client": {
+                "id": 20508,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 21,
+                  "name": "Backend Developer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050801,
+          "company": "Altair Technology",
+          "startDate": "2022/04",
+          "endDate": "2023/13",
+          "projects": [
+            {
+              "id": 20508001,
+              "name": "Mejoras de Producto Digital",
+              "functions": "Implementar evolutivos de producto y refactorizaciones.\nAutomatizar tareas repetitivas del equipo.\nAsegurar entregas predecibles y estables.",
+              "role": "Software Engineer",
+              "technologies": "Python\nPostgreSQL\nDocker\nCI/CD",
+              "startDate": "2022/04",
+              "endDate": "2023/13",
+              "client": {
+                "id": 20509,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 120,
+                  "name": "Software Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        }
+      ],
+      "studies": [
+        {
+          "id": 21865,
+          "degreeName": "Grado en Ciencia de Datos",
+          "educationalCenter": "Universidad de Granada",
+          "specialization": null,
+          "studiesLevel": {
+            "id": 4,
+            "name": "Grado",
+            "name_fr": "Licence (bac +4)",
+            "name_en": "University Degree",
+            "name_es": "Grado",
+            "isUniversityGrade": true
+          },
+          "finishDate": "2024/06",
+          "attachmentId": null
+        }
+      ],
+      "certifications": [],
+      "courses": []
+    },
+    {
+      "userProfileId": 20509,
+      "email": "sofia.ruiz@empresa.com",
+      "cvList": [
+        20509
+      ],
+      "cvSelected": 20509,
+      "name": "Sofía",
+      "surname": "RUIZ DELGADO",
+      "agencyCode": "0809",
+      "agencyName": "Banca Digital",
+      "location": "MADRID CASTELLANA 80",
+      "profileList": [
+        {
+          "createdDate": 1693000000.0,
+          "modifiedDate": 1777000000.777,
+          "id": 19,
+          "name": "Frontend Developer",
+          "nameEn": null,
+          "nameFr": null
+        },
+        {
+          "createdDate": 1693000000.0,
+          "modifiedDate": 1777000000.888,
+          "id": 21,
+          "name": "Backend Developer",
+          "nameEn": null,
+          "nameFr": null
+        }
+      ],
+      "description": "Desarrolladora fullstack con 5 años de experiencia en banca digital. Especializada en Angular para frontend y Spring Boot para microservicios backend.",
+      "attachmentId": 16450,
+      "linkedIn": "https://es.linkedin.com/in/sofia-ruiz-delgado",
+      "employeeNumber": "200923",
+      "languages": [
+        "Español",
+        "Inglés"
+      ],
+      "functionals": [
+        "Agile",
+        "SOLID",
+        "Clean Architecture"
+      ],
+      "technologies": [
+        "Angular",
+        "Spring Boot",
+        "TypeScript",
+        "Java ",
+        "MongoDB"
+      ],
+      "personalSkills": [
+        "Trabajo en equipo",
+        "Iniciativa",
+        "Empatía"
+      ],
+      "percentageOfCvCompleted": 95.0,
+      "divisionName": "DIVISION Digital Platform Service (DPS)",
+      "divisionNumber": "093",
+      "professional-experience": [
+        {
+          "id": 2050900,
+          "company": "Altair Technology",
+          "startDate": "2024/01",
+          "endDate": "2025/10",
+          "projects": [
+            {
+              "id": 20509000,
+              "name": "Mejoras de Producto Digital",
+              "functions": "Implementar evolutivos de producto y refactorizaciones.\nAutomatizar tareas repetitivas del equipo.\nAsegurar entregas predecibles y estables.",
+              "role": "Software Engineer",
+              "technologies": "Python\nPostgreSQL\nDocker\nCI/CD",
+              "startDate": "2024/01",
+              "endDate": "2025/10",
+              "client": {
+                "id": 20509,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 88,
+                "name": "Retail",
+                "name_fr": "Distribution",
+                "name_en": "Retail",
+                "name_es": "Retail",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 120,
+                  "name": "Software Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050901,
+          "company": "Sopra Steria",
+          "startDate": "2022/04",
+          "endDate": "2023/13",
+          "projects": [
+            {
+              "id": 20509001,
+              "name": "API Gateway de Canales Digitales",
+              "functions": "Disenar contratos de servicio y politicas de versionado.\nCoordinar despliegues backend con equipos DevOps.\nReducir deuda tecnica en modulos core.",
+              "role": "Backend Developer",
+              "technologies": "Kotlin\nMicronaut\nPostgreSQL\nRabbitMQ\nOpenAPI",
+              "startDate": "2022/04",
+              "endDate": "2023/13",
+              "client": {
+                "id": 20510,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 88,
+                "name": "Retail",
+                "name_fr": "Distribution",
+                "name_en": "Retail",
+                "name_es": "Retail",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 21,
+                  "name": "Backend Developer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2050902,
+          "company": "TechNova Iberia",
+          "startDate": "2020/07",
+          "endDate": "2021/16",
+          "projects": [
+            {
+              "id": 20509002,
+              "name": "Framework de Componentes Corporativo",
+              "functions": "Construir interfaces accesibles y reutilizables con enfoque UX.\nMejorar rendimiento de carga y navegacion en SPA.\nIntegrar analitica de uso para toma de decisiones de producto.",
+              "role": "Frontend Developer",
+              "technologies": "Angular\nReact\nTypeScript\nSASS\nStorybook",
+              "startDate": "2020/07",
+              "endDate": "2021/16",
+              "client": {
+                "id": 20511,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 88,
+                "name": "Retail",
+                "name_fr": "Distribution",
+                "name_en": "Retail",
+                "name_es": "Retail",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 19,
+                  "name": "Frontend Developer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        }
+      ],
+      "studies": [
+        {
+          "id": 19451,
+          "degreeName": "Ingenieria Tecnica en Telecomunicaciones",
+          "educationalCenter": "Universidade da Coruna",
+          "specialization": null,
+          "studiesLevel": {
+            "id": 5,
+            "name": "Diplomatura",
+            "name_fr": "Licence (bac +3)",
+            "name_en": "Bachelor’s Degree",
+            "name_es": "Diplomatura",
+            "isUniversityGrade": true
+          },
+          "finishDate": "1999/09",
+          "attachmentId": 25558
+        }
+      ],
+      "certifications": [],
+      "courses": [
+        {
+          "educationalCenter": "OpenWebinars",
+          "courseName": "DevOps Foundations for Frontend and Backend Teams",
+          "finishDate": "2025/01",
+          "hoursAmount": 70.0,
+          "typology": "methodology",
+          "attachmentId": null,
+          "id": 25700
+        }
+      ]
+    },
+    {
+      "userProfileId": 20510,
+      "email": "roberto.diaz@empresa.com",
+      "cvList": [
+        20510
+      ],
+      "cvSelected": 20510,
+      "name": "Roberto",
+      "surname": "DIAZ HERRERA",
+      "agencyCode": "0810",
+      "agencyName": "Arquitectura Empresarial",
+      "location": "SEVILLA NERVION 45",
+      "profileList": [],
+      "description": "Arquitecto de soluciones con experiencia en migración de monolitos a microservicios y adopción de plataformas cloud en entornos regulados.",
+      "linkedIn": "https://es.linkedin.com/in/roberto-diaz-herrera",
+      "employeeNumber": "201001",
+      "languages": [
+        "Español",
+        "Inglés",
+        "Italiano"
+      ],
+      "functionals": [
+        "TOGAF",
+        "ArchiMate",
+        "SAFe"
+      ],
+      "technologies": [
+        "AWS",
+        "Azure",
+        "Java ",
+        "Kafka",
+        "OpenShift"
+      ],
+      "personalSkills": [
+        "Visión holística",
+        "Comunicación técnica",
+        "Toma de decisiones"
+      ],
+      "percentageOfCvCompleted": 75.0,
+      "divisionName": "DIVISION TERRITORIOS",
+      "divisionNumber": "116",
+      "professional-experience": [
+        {
+          "id": 2051000,
+          "company": "Sopra Steria",
+          "startDate": "2024/01",
+          "endDate": "2025/10",
+          "projects": [
+            {
+              "id": 20510000,
+              "name": "App de Operaciones Digitales",
+              "functions": "Optimizar experiencia mobile-first y compatibilidad cross-browser.\nReducir incidencias visuales mediante testing automatizado.\nColaborar con backend para contratos API robustos.",
+              "role": "Frontend Developer",
+              "technologies": "React\nTypeScript\nRedux\nVite\nPlaywright",
+              "startDate": "2024/01",
+              "endDate": "2025/10",
+              "client": {
+                "id": 20510,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 19,
+                  "name": "Frontend Developer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2051001,
+          "company": "TechNova Iberia",
+          "startDate": "2022/04",
+          "endDate": "2023/13",
+          "projects": [
+            {
+              "id": 20510001,
+              "name": "Integracion de Sistemas",
+              "functions": "Participar en el ciclo completo de desarrollo.\nColaborar con equipos funcionales y tecnicos.\nMejorar mantenibilidad y calidad de la solucion.",
+              "role": "Software Engineer",
+              "technologies": "Java\nSQL\nDocker\nGit",
+              "startDate": "2022/04",
+              "endDate": "2023/13",
+              "client": {
+                "id": 20511,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 120,
+                  "name": "Software Engineer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2051002,
+          "company": "FinCloud Systems",
+          "startDate": "2020/07",
+          "endDate": "2021/16",
+          "projects": [
+            {
+              "id": 20510002,
+              "name": "Plataforma de Servicios de Cliente",
+              "functions": "Implementar APIs REST y eventos asincronos para integracion entre sistemas.\nRefactorizar componentes legacy para mejorar mantenibilidad.\nAsegurar calidad con pruebas automatizadas de integracion.",
+              "role": "Backend Developer",
+              "technologies": "Java\nSpring Boot\nRedis\nMongoDB\nKubernetes",
+              "startDate": "2020/07",
+              "endDate": "2021/16",
+              "client": {
+                "id": 20512,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 21,
+                  "name": "Backend Developer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        },
+        {
+          "id": 2051003,
+          "company": "DataWave Labs",
+          "startDate": "2018/10",
+          "endDate": "2019/19",
+          "projects": [
+            {
+              "id": 20510003,
+              "name": "Experiencia Omnicanal de Clientes",
+              "functions": "Optimizar experiencia mobile-first y compatibilidad cross-browser.\nReducir incidencias visuales mediante testing automatizado.\nColaborar con backend para contratos API robustos.",
+              "role": "Frontend Developer",
+              "technologies": "React\nTypeScript\nRedux\nVite\nPlaywright",
+              "startDate": "2018/10",
+              "endDate": "2019/19",
+              "client": {
+                "id": 20513,
+                "name": "N/A",
+                "createdDate": null,
+                "modifiedDate": null,
+                "error": null
+              },
+              "sector": {
+                "id": 77,
+                "name": "Tecnologia",
+                "name_fr": "Technologie",
+                "name_en": "Technology",
+                "name_es": "Tecnologia",
+                "createdDate": null,
+                "modifiedDate": null,
+                "code": null
+              },
+              "rolesList": [
+                {
+                  "createdDate": 1700000000.0,
+                  "modifiedDate": 1777800000.0,
+                  "id": 19,
+                  "name": "Frontend Developer"
+                }
+              ],
+              "is_EARLIER": -1,
+              "is_LATER": 1,
+              "is_EQUAL": 0
+            }
+          ]
+        }
+      ],
+      "studies": [
+        {
+          "id": 21866,
+          "degreeName": "Doctorado en Ciberseguridad y Sistemas Distribuidos",
+          "educationalCenter": "Universidad de Deusto",
+          "specialization": null,
+          "studiesLevel": {
+            "id": 1,
+            "name": "Doctorado",
+            "name_fr": "Doctorat",
+            "name_en": "PhD",
+            "name_es": "Doctorado",
+            "isUniversityGrade": true
+          },
+          "finishDate": "2025/06",
+          "attachmentId": null
+        }
+      ],
+      "certifications": [],
+      "courses": [
+        {
+          "educationalCenter": "Goethe-Institut",
+          "courseName": "Aleman Tecnico para Arquitectura de Soluciones",
+          "finishDate": "2025/12",
+          "hoursAmount": 140.0,
+          "typology": "languages",
+          "attachmentId": null,
+          "id": 25800
+        },
+        {
+          "educationalCenter": "Coursera",
+          "courseName": "Behaviour Driven Design in Regulated Environments",
+          "finishDate": "2026/02",
+          "hoursAmount": 200.0,
+          "typology": "technical",
+          "attachmentId": null,
+          "id": 25801
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+import { computed, Injectable, signal } from '@angular/core';
+
+export const SAFE_PASSWORD_PATTERN = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+
+@Injectable({ providedIn: 'root' })
+export class AuthService {
+  private readonly userEmail = signal<string | null>(null);
+
+  readonly email = this.userEmail.asReadonly();
+  readonly isAuthenticated = computed(() => this.userEmail() !== null);
+
+  login(email: string, password: string): boolean {
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (!normalizedEmail.endsWith('@soprasteria.com') || !SAFE_PASSWORD_PATTERN.test(password)) {
+      return false;
+    }
+
+    this.userEmail.set(normalizedEmail);
+    return true;
+  }
+
+  logout(): void {
+    this.userEmail.set(null);
+  }
+}

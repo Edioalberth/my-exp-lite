@@ -1,0 +1,56 @@
+# AI Week Training Summary: myExpLite
+
+## Objective
+
+myExpLite is an Angular proof of concept for managing collaborator CV information in a technology consulting context. The key AI-focused feature is CV onboarding: importing a Word/PDF-like curriculum source, extracting structured information, reviewing it, and applying it to the collaborator profile.
+
+## AI-Assisted Development Strategy
+
+The development process uses GitHub Copilot as an implementation and documentation assistant. Work is split into small feature slices so each AI-assisted step can be reviewed, tested, and documented.
+
+## Instructions
+
+- Repository-level Copilot instructions define the default myExpLite development posture: Angular 21, standalone APIs, strict TypeScript, signals, Angular Material, POC scope, CV privacy, and verification expectations.
+- Angular standalone best practices guide component, routing, service, and strict TypeScript decisions.
+- POC scope instructions keep the application simple and demo-oriented.
+- AI Week documentation instructions require recording the AI elements used during implementation.
+- Security and privacy instructions avoid exposing API keys and require human review before saving imported CV data.
+
+## Custom Agents
+
+- myExpLite Architect: architecture decisions, trade-offs, feature slicing.
+- Angular Implementation: components, services, routing, Material UI.
+- CV Extraction: mapping unstructured CV content into the application model.
+- QA and Test: validation scenarios, build checks, regression risks.
+- AI Documentation: summary document and demo narrative.
+
+## Skills
+
+- cv-import-analysis: repeatable workflow for mapping imported CV data into the model.
+- angular-feature-slice: route, component, model, service, and verification workflow.
+- ai-week-summary-writer: maintains this summary and records AI impact.
+
+## Customization Refinement
+
+The instruction, skill, prompt, and agent files were reviewed and aligned with the expanded Angular 21 guidance. The main human decision was to keep `copilot-instructions.md` as the always-on repository baseline, while scoped `.instructions.md` files, skills, prompts, and agents provide focused behavior for Angular implementation, CV extraction, QA, and documentation work.
+
+This summary update was assisted by Copilot using the AI Week documentation instructions and the `ai-week-summary-writer` skill guidance.
+
+## Plugins and Extensions
+
+- Angular Language Service for Angular template support.
+- ESLint and Prettier for consistency if enabled in the local setup.
+- GitHub Copilot and Copilot Chat for implementation and review.
+- Playwright extension as a useful follow-up for UI flow validation.
+
+## CV Import Workflow
+
+The first implementation uses a deterministic mock AI extraction service. This keeps the demo reliable while preserving a clean boundary for later integration with Docling, Hugging Face, or another LLM-backed backend service.
+
+## Impact
+
+Copilot accelerates scaffolding, model derivation, UI generation, documentation, and test planning. The highest-value use is delegating repeatable structure while keeping human review for data mapping, privacy, and final behavior.
+
+## Limitations
+
+The current extraction flow is mocked. A production version would require secure backend processing, robust document parsing, auditability, and explicit data-protection controls.

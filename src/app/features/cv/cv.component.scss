@@ -1,0 +1,122 @@
+.cv-card {
+  border-radius: 8px;
+}
+
+.tab-panel {
+  padding: 24px 4px 4px;
+}
+
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+.education-grid,
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.line-item,
+.skill-section,
+.experience-item,
+.review-card,
+.add-form,
+.cv-summary {
+  padding: 16px;
+  border: 1px solid #d7e2e7;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.line-item {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.line-item span,
+.muted,
+.project-block p,
+.cv-summary p {
+  color: #5f6b73;
+}
+
+.add-form {
+  display: grid;
+  gap: 12px;
+}
+
+.skill-row {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.skill-row div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.experience-item {
+  margin-bottom: 16px;
+}
+
+.experience-item header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: #12394a;
+}
+
+.project-block {
+  padding-top: 12px;
+}
+
+.experience-form {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.experience-form h2,
+.experience-form button {
+  grid-column: 1 / -1;
+}
+
+.view-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.import-state {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #12394a;
+  font-weight: 600;
+}
+
+.review-card {
+  margin-bottom: 16px;
+}
+
+.cv-summary {
+  display: grid;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .education-grid,
+  .skills-grid,
+  .experience-form {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-item header {
+    display: grid;
+  }
+}

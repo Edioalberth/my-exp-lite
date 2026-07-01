@@ -1,0 +1,99 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  gap: 12px;
+  border-bottom: 1px solid #d7e2e7;
+  background: #ffffff;
+}
+
+.brand {
+  color: #12394a;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.top-nav {
+  display: flex;
+  gap: 4px;
+  margin-left: 16px;
+}
+
+.top-nav .active {
+  background: #e0eef4;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.user-label {
+  color: #5f6b73;
+  font-size: 0.9rem;
+}
+
+.app-main {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 40px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-header h1,
+.page-header p {
+  margin: 0;
+}
+
+.page-header h1 {
+  margin: 4px 0 8px;
+  color: #12394a;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+}
+
+.eyebrow {
+  color: #5f6b73;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.completion-pill {
+  min-width: 132px;
+  padding: 10px 12px;
+  border: 1px solid #cfe0d0;
+  border-radius: 8px;
+  background: #f4faf3;
+  color: #2f5b31;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .app-toolbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px 16px;
+  }
+
+  .top-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .user-label {
+    display: none;
+  }
+
+  .page-header {
+    display: grid;
+  }
+}
