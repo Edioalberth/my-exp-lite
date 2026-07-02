@@ -42,4 +42,18 @@ describe('AuthService', () => {
     expect(auth.email()).toBe('laura.sanchez@soprasteria.com');
     expect(collaboratorData.selectedCollaborator().id).toBe(20503);
   });
+
+  it('authenticates the sparse CV onboarding collaborator', () => {
+    expect(auth.login('edioalberth.garcia@soprasteria.com', 'Edioalberth@20511')).toBe(true);
+
+    expect(auth.email()).toBe('edioalberth.garcia@soprasteria.com');
+    expect(collaboratorData.selectedCollaborator().id).toBe(20511);
+    expect(collaboratorData.selectedCollaborator().education.studies).toEqual([]);
+  });
+
+  it('normalizes pasted password whitespace before matching demo credentials', () => {
+    expect(auth.login('edioalberth.garcia@soprasteria.com', '  Edioalberth@20511  ')).toBe(true);
+
+    expect(collaboratorData.selectedCollaborator().id).toBe(20511);
+  });
 });

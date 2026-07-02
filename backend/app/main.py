@@ -4,8 +4,9 @@ from tempfile import NamedTemporaryFile
 from fastapi import FastAPI, HTTPException, UploadFile, status
 from starlette.concurrency import run_in_threadpool
 
-from app.schemas.cv_import import CvTextExtractionResponse, HealthResponse
+from app.schemas.cv_import import CvTextExtractionResponse, HealthResponse, InterpretationMetadata
 from app.services.cv_parser import CvParsingError, DoclingCvParser
+from app.services.cv_orchestrator import CvInterpretationOrchestrator
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_PREVIEW_CHARS = 2_000
@@ -17,6 +18,7 @@ GENERIC_CONTENT_TYPES = {"application/octet-stream", "binary/octet-stream"}
 
 app = FastAPI(title="myExpLite CV Import Backend", version="0.1.0")
 parser = DoclingCvParser()
+interpreter = CvInterpretationOrchestrator()
 
 
 @app.get("/api/health", response_model=HealthResponse)
@@ -27,6 +29,7 @@ def health() -> HealthResponse:
 @app.post("/api/cv-import", response_model=CvTextExtractionResponse)
 async def import_cv(file: UploadFile) -> CvTextExtractionResponse:
     suffix = validate_upload(file)
+    uploaded_file_name = file.filename or "uploaded-cv"
     temp_path = await save_temp_upload(file, suffix)
 
     try:
@@ -37,12 +40,24 @@ async def import_cv(file: UploadFile) -> CvTextExtractionResponse:
         temp_path.unlink(missing_ok=True)
         await file.close()
 
+    interpreted = interpreter.interpret(text=parsed.text, file_name=uploaded_file_name)
+
+    combined_warnings = list(parsed.warnings) + list(interpreted.warnings)
+
     return CvTextExtractionResponse(
-        file_name=file.filename or "uploaded-cv",
+        file_name=uploaded_file_name,
         content_type=file.content_type or "application/octet-stream",
         character_count=len(parsed.text),
         preview=build_preview(parsed.text),
-        warnings=list(parsed.warnings),
+        warnings=combined_warnings,
+        draft=interpreted.draft,
+        interpretation=InterpretationMetadata(
+            ai_attempted=interpreted.ai_attempted,
+            ai_status=interpreted.ai_status,
+            ai_provider=interpreted.ai_provider,
+            ai_model=interpreted.ai_model,
+            provenance=interpreted.provenance,
+        ),
     )
 
 

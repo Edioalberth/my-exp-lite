@@ -11,6 +11,8 @@ myExpLite is an Angular and Angular Material proof of concept created for AI Wee
 - Mock data loaded from `src/assets/mock/full-cv.json`.
 - Real PDF/DOCX CV upload preview in Angular backed by FastAPI and Docling.
 - Human review boundary before any future extracted data mapping or apply behavior.
+- Sparse collaborator `20511` for demonstrating empty CV onboarding and controlled import review.
+- TypeScript import draft/review contracts plus a non-applying review service for future structured import flows.
 - AI Week process documentation in `docs/ai-week-summary.md`.
 
 ## Run
@@ -60,6 +62,8 @@ npm start
 
 Then log in, open `My CV`, go to the `VIEW CV` tab, choose a PDF/DOCX file, and select `Extract preview`. The UI displays the uploaded file name, content type, extracted character count, backend warnings, and a bounded text preview. This slice does not map extracted text into CV sections and does not apply data to the collaborator.
 
+The next import foundation slice adds a canonical draft/review contract and `CvImportReviewService` so future structured extraction can be compared against the current collaborator before anything is applied. Existing non-empty collaborator fields are not overwritten automatically, missing extracted fields are tolerated, and the current upload plus preview flow remains the active UI behavior.
+
 Demo login examples:
 
 - Email: `maria.lopez@soprasteria.com`
@@ -67,6 +71,9 @@ Demo login examples:
 
 - Email: `carlos.garcia@soprasteria.com`
 - Password: `Carlos@20502`
+
+- Email: `edioalberth.garcia@soprasteria.com`
+- Password: `Edioalberth@20511`
 
 Successful login selects the matching collaborator from `src/assets/mock/full-cv.json`, so each account displays its own profile and CV data. These plaintext passwords are demo-only mock credentials for the POC.
 
@@ -103,6 +110,8 @@ Create commits and tags manually when you are happy with each milestone.
 - `src/app/core/models/collaborator-cv.model.ts`: raw and UI CV models.
 - `src/app/core/mappers/collaborator-cv.mapper.ts`: raw JSON to UI model mapping.
 - `src/app/core/services/cv-import.service.ts`: Angular upload boundary for backend CV text extraction.
+- `src/app/core/services/cv-import-review.service.ts`: non-applying comparison service for structured import drafts.
+- `.github/skills/cv-import-contract/SKILL.md`: Copilot skill for the CV import draft/review boundary and merge rules.
 - `proxy.conf.json`: Angular dev proxy for local backend `/api` calls.
 - `backend/app/main.py`: FastAPI health and CV upload endpoints.
 - `backend/app/services/cv_parser.py`: Docling-based text extraction service.

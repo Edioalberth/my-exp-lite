@@ -1,9 +1,9 @@
 {
   "paging": {
     "page_number": 0,
-    "page_size": 10,
-    "total_number_of_records": 42,
-    "total_number_of_pages": 5,
+    "page_size": 11,
+    "total_number_of_records": 43,
+    "total_number_of_pages": 4,
     "has_next_page": true,
     "has_previous_page": false
   },
@@ -2964,6 +2964,35 @@
           "id": 25801
         }
       ]
+    },
+    {
+      "userProfileId": 20511,
+      "email": "edioalberth.garcia@soprasteria.com",
+      "password": "Edioalberth@20511",
+      "cvList": [
+        20511
+      ],
+      "cvSelected": 20511,
+      "name": "Edioalberth",
+      "surname": "GARCIA ALVAREZ",
+      "agencyCode": "0811",
+      "agencyName": "AI Week Training",
+      "location": "MADRID MANOTERAS 48",
+      "profileList": [],
+      "description": "",
+      "linkedIn": "",
+      "employeeNumber": "20511",
+      "languages": [],
+      "functionals": [],
+      "technologies": [],
+      "personalSkills": [],
+      "percentageOfCvCompleted": 10.0,
+      "divisionName": "AI Week Demo",
+      "divisionNumber": "999",
+      "professional-experience": [],
+      "studies": [],
+      "certifications": [],
+      "courses": []
     }
   ]
 }

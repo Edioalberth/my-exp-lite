@@ -14,6 +14,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { CollaboratorDataService } from '../../core/services/collaborator-data.service';
 import { CvImportService } from '../../core/services/cv-import.service';
 import { CvTextExtractionResult } from '../../core/models/collaborator-cv.model';
+import { convertBackendDraftToImportResult } from '../../core/mappers/cv-import.mapper';
 
 const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
 
@@ -147,7 +148,7 @@ const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
             <section class="file-intake">
               <div>
                 <h2>Import CV document</h2>
-                <p>Upload a PDF or DOCX file to preview text extracted by the Docling backend.</p>
+                <p>Upload a PDF or DOCX file to automatically extract and review the CV data.</p>
               </div>
 
               <input #cvFileInput class="file-input" type="file" accept=".pdf,.docx" (change)="selectCvFile($event)" />
@@ -159,7 +160,7 @@ const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
                 </button>
                 <button mat-flat-button color="primary" type="button" [disabled]="!selectedFile() || importing()" (click)="startImport()">
                   <mat-icon>upload_file</mat-icon>
-                  Extract preview
+                  Extract and review
                 </button>
               </div>
 
@@ -169,6 +170,10 @@ const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
 
               @if (importError()) {
                 <p class="error-text">{{ importError() }}</p>
+              }
+
+              @if (importSuccess()) {
+                <p class="success-text">{{ importSuccess() }}</p>
               }
             </section>
 
@@ -180,27 +185,47 @@ const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
             }
 
             @if (extractionResult(); as result) {
-              <mat-card appearance="outlined" class="review-card extraction-card">
+              <mat-card appearance="outlined" class="review-card draft-card">
                 <mat-card-header>
-                  <mat-icon mat-card-avatar>article</mat-icon>
-                  <mat-card-title>Extracted CV text preview</mat-card-title>
+                  <mat-icon mat-card-avatar>done_all</mat-icon>
+                  <mat-card-title>CV draft ready for review</mat-card-title>
                   <mat-card-subtitle>{{ result.file_name }} · {{ result.character_count }} characters</mat-card-subtitle>
                 </mat-card-header>
                 <mat-card-content>
-                  <dl class="extraction-meta">
-                    <div>
-                      <dt>Content type</dt>
-                      <dd>{{ result.content_type }}</dd>
-                    </div>
-                    <div>
-                      <dt>Characters</dt>
-                      <dd>{{ result.character_count }}</dd>
-                    </div>
+                  <dl class="draft-summary">
+                    @if (result.draft?.profile) {
+                      <div>
+                        <dt>Profile name</dt>
+                        <dd>{{ result.draft?.profile?.name || '(empty)' }}</dd>
+                      </div>
+                      <div>
+                        <dt>Job title</dt>
+                        <dd>{{ result.draft?.profile?.jobTitle || '(empty)' }}</dd>
+                      </div>
+                    }
+                    @if (result.draft?.education?.studies?.length) {
+                      <div>
+                        <dt>Studies found</dt>
+                        <dd>{{ result.draft?.education?.studies?.length }}</dd>
+                      </div>
+                    }
+                    @if (result.draft?.skills?.toolsAndTechnologies?.length) {
+                      <div>
+                        <dt>Tools & technologies</dt>
+                        <dd>{{ result.draft?.skills?.toolsAndTechnologies?.length }}</dd>
+                      </div>
+                    }
+                    @if (result.draft?.professionalExperience?.length) {
+                      <div>
+                        <dt>Experience entries</dt>
+                        <dd>{{ result.draft?.professionalExperience?.length }}</dd>
+                      </div>
+                    }
                   </dl>
 
                   @if (result.warnings.length > 0) {
                     <section class="warning-block">
-                      <h3>Warnings</h3>
+                      <h3>Extraction notes</h3>
                       <ul>
                         @for (warning of result.warnings; track warning) {
                           <li>{{ warning }}</li>
@@ -208,14 +233,22 @@ const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
                       </ul>
                     </section>
                   }
-
-                  <section class="preview-block">
-                    <h3>Preview</h3>
-                    <pre>{{ result.preview }}</pre>
-                  </section>
                 </mat-card-content>
                 <mat-card-actions>
-                  <button mat-button type="button" (click)="clearExtraction()">Clear preview</button>
+                  <button mat-button type="button" [disabled]="applying()" (click)="applyImport()">
+                    @if (applying()) {
+                      <ng-container>
+                        <mat-spinner diameter="16" />
+                        <span>Applying...</span>
+                      </ng-container>
+                    } @else {
+                      <ng-container>
+                        <mat-icon>check_circle</mat-icon>
+                        <span>Apply to profile</span>
+                      </ng-container>
+                    }
+                  </button>
+                  <button mat-button type="button" [disabled]="applying()" (click)="clearExtraction()">Clear</button>
                 </mat-card-actions>
               </mat-card>
             }
@@ -268,9 +301,11 @@ export class CvComponent {
 
   protected readonly collaborator = computed(() => this.data.selectedCollaborator());
   protected readonly importing = signal(false);
+  protected readonly applying = signal(false);
   protected readonly selectedFile = signal<File | null>(null);
   protected readonly extractionResult = signal<CvTextExtractionResult | null>(null);
   protected readonly importError = signal<string | null>(null);
+  protected readonly importSuccess = signal<string | null>(null);
   protected readonly topSkills = computed(() => this.collaborator().skills.toolsAndTechnologies.slice(0, 8));
 
   protected readonly educationForm = this.fb.nonNullable.group({
@@ -382,6 +417,30 @@ export class CvComponent {
   clearExtraction(): void {
     this.extractionResult.set(null);
     this.importError.set(null);
+    this.importSuccess.set(null);
+  }
+
+  applyImport(): void {
+    const result = this.extractionResult();
+    if (!result?.draft) {
+      this.importError.set('No CV draft available to apply.');
+      return;
+    }
+
+    this.applying.set(true);
+    this.importError.set(null);
+    this.importSuccess.set(null);
+
+    try {
+      const importResult = convertBackendDraftToImportResult(result.draft);
+      this.data.applyImport(importResult);
+      this.importSuccess.set('CV data applied successfully. Profile and skills updated.');
+      setTimeout(() => this.clearExtraction(), 3000);
+    } catch (error) {
+      this.importError.set('Failed to apply CV data. Please try again.');
+    } finally {
+      this.applying.set(false);
+    }
   }
 
   private isSupportedCvFile(file: File): boolean {

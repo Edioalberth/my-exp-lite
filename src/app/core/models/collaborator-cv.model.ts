@@ -185,12 +185,88 @@ export interface ProjectExperience {
   endDate: string;
 }
 
+export interface BackendCvProfileDraft {
+  name: string | null;
+  jobTitle: string | null;
+  linkedIn: string | null;
+  gitHub: string | null;
+  biography: string | null;
+}
+
+export interface BackendCvEducationDraft {
+  studies: Record<string, any>[];
+  certifications: Record<string, any>[];
+  courses: Record<string, any>[];
+}
+
+export interface BackendCvSkillsDraft {
+  toolsAndTechnologies: Record<string, any>[];
+  languages: Record<string, any>[];
+  functionals: Record<string, any>[];
+  personal: Record<string, any>[];
+}
+
+export interface BackendCvDraft {
+  profile: BackendCvProfileDraft | null;
+  education: BackendCvEducationDraft | null;
+  skills: BackendCvSkillsDraft | null;
+  professionalExperience: Record<string, any>[] | null;
+}
+
 export interface CvTextExtractionResult {
   file_name: string;
   content_type: string;
   character_count: number;
   preview: string;
   warnings: string[];
+  draft: BackendCvDraft | null;
+}
+
+export type ImportConfidence = 'high' | 'medium' | 'low';
+
+export type ImportReviewStatus = 'new' | 'changed' | 'unchanged' | 'ambiguous';
+
+export interface ImportMetadata {
+  sourceFileName: string;
+  confidence: ImportConfidence;
+  warnings: string[];
+}
+
+export interface ImportedProfileDraft {
+  name?: string;
+  jobTitle?: string;
+  linkedIn?: string;
+  gitHub?: string;
+  biography?: string;
+}
+
+export interface ImportedFieldReview {
+  path: string;
+  label: string;
+  section: 'profile' | 'education' | 'skills' | 'professionalExperience';
+  currentValue: unknown;
+  importedValue: unknown;
+  confidence: ImportConfidence;
+  status: ImportReviewStatus;
+  sourceSnippet?: string;
+  warnings?: string[];
+}
+
+export interface CvImportDraft {
+  profile?: ImportedProfileDraft;
+  education?: Partial<EducationSection>;
+  skills?: Partial<SkillsSection>;
+  professionalExperience?: ExperienceEntry[];
+  metadata: ImportMetadata;
+  fields?: ImportedFieldReview[];
+}
+
+export interface CollaboratorImportPatch {
+  profile?: Partial<Pick<CollaboratorCv, 'name' | 'jobTitle' | 'linkedIn' | 'gitHub' | 'biography'>>;
+  education?: Partial<EducationSection>;
+  skills?: Partial<SkillsSection>;
+  professionalExperience?: ExperienceEntry[];
+  reviewedFields: ImportedFieldReview[];
 }
 
 export type CvImportResult = Partial<Pick<CollaboratorCv, 'education' | 'skills' | 'professionalExperience'>>;
