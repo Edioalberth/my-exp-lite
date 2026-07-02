@@ -185,4 +185,12 @@ export interface ProjectExperience {
   endDate: string;
 }
 
+export interface CvTextExtractionResult {
+  file_name: string;
+  content_type: string;
+  character_count: number;
+  preview: string;
+  warnings: string[];
+}
+
 export type CvImportResult = Partial<Pick<CollaboratorCv, 'education' | 'skills' | 'professionalExperience'>>;

@@ -9,8 +9,8 @@ myExpLite is an Angular and Angular Material proof of concept created for AI Wee
 - Profile form for name, job title, GitHub, LinkedIn, and biography.
 - CV tabs for education, skills, professional experience, and full CV view.
 - Mock data loaded from `src/assets/mock/full-cv.json`.
-- Mock AI extraction flow with review before applying imported data in Angular.
-- Lightweight FastAPI backend proof for real PDF/DOCX text extraction with Docling.
+- Real PDF/DOCX CV upload preview in Angular backed by FastAPI and Docling.
+- Human review boundary before any future extracted data mapping or apply behavior.
 - AI Week process documentation in `docs/ai-week-summary.md`.
 
 ## Run
@@ -20,11 +20,11 @@ npm install
 npm start
 ```
 
-Open `http://localhost:4200/`.
+Open `http://localhost:4200/`. The Angular dev server proxies `/api` calls to the local backend through `proxy.conf.json`.
 
 ## Backend Document Extraction
 
-The backend is a small FastAPI service used to prove real CV text extraction before Angular is wired to it. It accepts PDF/DOCX uploads at `POST /api/cv-import`, parses them with Docling, returns metadata plus a bounded text preview, and deletes the temporary upload after parsing.
+The backend is a small FastAPI service used to prove real CV text extraction before structured mapping is added. It accepts PDF/DOCX uploads at `POST /api/cv-import`, parses them with Docling, returns metadata plus a bounded text preview, and deletes the temporary upload after parsing.
 
 Create or refresh the backend virtual environment from the project root:
 
@@ -45,6 +45,20 @@ Useful local URLs:
 - Swagger upload UI: `http://127.0.0.1:8000/docs`
 
 Local CV samples can be kept under `backend/samples/`; that folder is ignored so personal CV files are not committed. This first backend slice disables OCR and table-structure extraction to keep the local setup lightweight, so scanned PDFs may need a follow-up OCR configuration.
+
+## Real-Time CV Upload Preview
+
+Run both servers from the project root:
+
+```powershell
+backend\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --app-dir backend
+```
+
+```bash
+npm start
+```
+
+Then log in, open `My CV`, go to the `VIEW CV` tab, choose a PDF/DOCX file, and select `Extract preview`. The UI displays the uploaded file name, content type, extracted character count, backend warnings, and a bounded text preview. This slice does not map extracted text into CV sections and does not apply data to the collaborator.
 
 Demo login examples:
 
@@ -88,7 +102,8 @@ Create commits and tags manually when you are happy with each milestone.
 - `src/assets/mock/full-cv.json`: source mock CV data.
 - `src/app/core/models/collaborator-cv.model.ts`: raw and UI CV models.
 - `src/app/core/mappers/collaborator-cv.mapper.ts`: raw JSON to UI model mapping.
-- `src/app/core/services/cv-import.service.ts`: mock AI extraction boundary.
+- `src/app/core/services/cv-import.service.ts`: Angular upload boundary for backend CV text extraction.
+- `proxy.conf.json`: Angular dev proxy for local backend `/api` calls.
 - `backend/app/main.py`: FastAPI health and CV upload endpoints.
 - `backend/app/services/cv_parser.py`: Docling-based text extraction service.
 - `docs/ai-week-summary.md`: AI Week technical summary.

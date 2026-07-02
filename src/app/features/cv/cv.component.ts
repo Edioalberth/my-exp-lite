@@ -13,7 +13,9 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTabsModule } from '@angular/material/tabs';
 import { CollaboratorDataService } from '../../core/services/collaborator-data.service';
 import { CvImportService } from '../../core/services/cv-import.service';
-import { CvImportResult } from '../../core/models/collaborator-cv.model';
+import { CvTextExtractionResult } from '../../core/models/collaborator-cv.model';
+
+const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
 
 @Component({
   selector: 'app-cv',
@@ -142,33 +144,78 @@ import { CvImportResult } from '../../core/models/collaborator-cv.model';
 
         <mat-tab label="VIEW CV">
           <section class="tab-panel view-cv">
-            <div class="view-actions">
-              <button mat-flat-button color="primary" type="button" (click)="startImport()">
-                <mat-icon>upload_file</mat-icon>
-                Import CV
-              </button>
-            </div>
+            <section class="file-intake">
+              <div>
+                <h2>Import CV document</h2>
+                <p>Upload a PDF or DOCX file to preview text extracted by the Docling backend.</p>
+              </div>
+
+              <input #cvFileInput class="file-input" type="file" accept=".pdf,.docx" (change)="selectCvFile($event)" />
+
+              <div class="file-actions">
+                <button mat-stroked-button type="button" (click)="cvFileInput.click()">
+                  <mat-icon>attach_file</mat-icon>
+                  Choose file
+                </button>
+                <button mat-flat-button color="primary" type="button" [disabled]="!selectedFile() || importing()" (click)="startImport()">
+                  <mat-icon>upload_file</mat-icon>
+                  Extract preview
+                </button>
+              </div>
+
+              @if (selectedFile()) {
+                <p class="file-name"><strong>Selected:</strong> {{ selectedFile()?.name }}</p>
+              }
+
+              @if (importError()) {
+                <p class="error-text">{{ importError() }}</p>
+              }
+            </section>
 
             @if (importing()) {
               <div class="import-state">
                 <mat-spinner diameter="32" />
-                <span>Extracting structured CV information...</span>
+                <span>Extracting CV text from the backend...</span>
               </div>
             }
 
-            @if (pendingImport()) {
-              <mat-card appearance="outlined" class="review-card">
+            @if (extractionResult(); as result) {
+              <mat-card appearance="outlined" class="review-card extraction-card">
                 <mat-card-header>
-                  <mat-icon mat-card-avatar>fact_check</mat-icon>
-                  <mat-card-title>Review extracted CV data</mat-card-title>
-                  <mat-card-subtitle>Mock AI extraction ready to apply</mat-card-subtitle>
+                  <mat-icon mat-card-avatar>article</mat-icon>
+                  <mat-card-title>Extracted CV text preview</mat-card-title>
+                  <mat-card-subtitle>{{ result.file_name }} · {{ result.character_count }} characters</mat-card-subtitle>
                 </mat-card-header>
                 <mat-card-content>
-                  <p>Detected {{ pendingSkillCount() }} new skills, one AI Week certification, and one internal project experience.</p>
+                  <dl class="extraction-meta">
+                    <div>
+                      <dt>Content type</dt>
+                      <dd>{{ result.content_type }}</dd>
+                    </div>
+                    <div>
+                      <dt>Characters</dt>
+                      <dd>{{ result.character_count }}</dd>
+                    </div>
+                  </dl>
+
+                  @if (result.warnings.length > 0) {
+                    <section class="warning-block">
+                      <h3>Warnings</h3>
+                      <ul>
+                        @for (warning of result.warnings; track warning) {
+                          <li>{{ warning }}</li>
+                        }
+                      </ul>
+                    </section>
+                  }
+
+                  <section class="preview-block">
+                    <h3>Preview</h3>
+                    <pre>{{ result.preview }}</pre>
+                  </section>
                 </mat-card-content>
                 <mat-card-actions>
-                  <button mat-flat-button color="primary" type="button" (click)="confirmImport()">Apply to CV</button>
-                  <button mat-button type="button" (click)="pendingImport.set(null)">Discard</button>
+                  <button mat-button type="button" (click)="clearExtraction()">Clear preview</button>
                 </mat-card-actions>
               </mat-card>
             }
@@ -221,11 +268,10 @@ export class CvComponent {
 
   protected readonly collaborator = computed(() => this.data.selectedCollaborator());
   protected readonly importing = signal(false);
-  protected readonly pendingImport = signal<CvImportResult | null>(null);
+  protected readonly selectedFile = signal<File | null>(null);
+  protected readonly extractionResult = signal<CvTextExtractionResult | null>(null);
+  protected readonly importError = signal<string | null>(null);
   protected readonly topSkills = computed(() => this.collaborator().skills.toolsAndTechnologies.slice(0, 8));
-  protected readonly pendingSkillCount = computed(
-    () => this.pendingImport()?.skills?.toolsAndTechnologies.length ?? 0,
-  );
 
   protected readonly educationForm = this.fb.nonNullable.group({
     name: ['', Validators.required],
@@ -283,21 +329,76 @@ export class CvComponent {
     this.experienceForm.reset();
   }
 
-  async startImport(): Promise<void> {
-    this.importing.set(true);
-    const result = await this.importer.extractFromDocument('linkedin-export.pdf', this.collaborator());
-    this.pendingImport.set(result);
-    this.importing.set(false);
-  }
+  selectCvFile(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
 
-  confirmImport(): void {
-    const result = this.pendingImport();
+    this.extractionResult.set(null);
 
-    if (!result) {
+    if (!file) {
+      this.selectedFile.set(null);
+      this.importError.set(null);
       return;
     }
 
-    this.data.applyImport(result);
-    this.pendingImport.set(null);
+    if (!this.isSupportedCvFile(file)) {
+      this.selectedFile.set(null);
+      this.importError.set('Choose a PDF or DOCX CV file.');
+      input.value = '';
+      return;
+    }
+
+    this.selectedFile.set(file);
+    this.importError.set(null);
+  }
+
+  async startImport(): Promise<void> {
+    const file = this.selectedFile();
+
+    if (!file) {
+      this.importError.set('Choose a PDF or DOCX CV file before extracting a preview.');
+      return;
+    }
+
+    if (!this.isSupportedCvFile(file)) {
+      this.importError.set('Choose a PDF or DOCX CV file.');
+      return;
+    }
+
+    this.importing.set(true);
+    this.importError.set(null);
+    this.extractionResult.set(null);
+
+    try {
+      const result = await this.importer.extractTextFromDocument(file);
+      this.extractionResult.set(result);
+    } catch (error) {
+      this.importError.set(this.getImportErrorMessage(error));
+    } finally {
+      this.importing.set(false);
+    }
+  }
+
+  clearExtraction(): void {
+    this.extractionResult.set(null);
+    this.importError.set(null);
+  }
+
+  private isSupportedCvFile(file: File): boolean {
+    const fileName = file.name.toLowerCase();
+    return SUPPORTED_CV_EXTENSIONS.some((extension) => fileName.endsWith(extension));
+  }
+
+  private getImportErrorMessage(error: unknown): string {
+    if (typeof error === 'object' && error !== null && 'error' in error) {
+      const httpError = error as { error?: { detail?: unknown } | string };
+      const detail = typeof httpError.error === 'object' ? httpError.error?.detail : httpError.error;
+
+      if (typeof detail === 'string' && detail.trim()) {
+        return detail;
+      }
+    }
+
+    return 'The CV preview could not be extracted. Check that the backend is running and try again.';
   }
 }
