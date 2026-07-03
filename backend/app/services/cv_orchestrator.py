@@ -6,6 +6,7 @@ import os
 from typing import Any
 
 from app.services.cv_hf_interpreter import HuggingFaceCvInterpreter
+from app.services.cv_gemini_interpreter import GeminiCvInterpreter
 from app.services.cv_interpreter import DeterministicCvInterpreter
 from app.services.cv_mistral_interpreter import MistralCvInterpreter
 
@@ -25,18 +26,60 @@ class CvInterpretationOrchestrator:
     def __init__(self) -> None:
         self._deterministic = DeterministicCvInterpreter()
         self._ai = self._build_ai_interpreter()
+        self._fallback_ai = self._build_fallback_interpreter()
 
     def _build_ai_interpreter(self) -> Any:
         provider = os.getenv("MYEXPLITE_AI_PROVIDER", "huggingface").strip().lower()
+
+        if provider == "gemini":
+            return GeminiCvInterpreter()
 
         if provider == "mistral":
             return MistralCvInterpreter()
 
         return HuggingFaceCvInterpreter()
 
+    def _build_fallback_interpreter(self) -> Any | None:
+        primary_provider = os.getenv("MYEXPLITE_AI_PROVIDER", "huggingface").strip().lower()
+        default_fallback = "mistral" if primary_provider == "gemini" else ""
+        fallback_provider = os.getenv("MYEXPLITE_AI_FALLBACK_PROVIDER", default_fallback).strip().lower()
+        if not fallback_provider:
+            return None
+
+        if fallback_provider == "mistral":
+            return MistralCvInterpreter()
+
+        if fallback_provider == "gemini":
+            return GeminiCvInterpreter()
+
+        if fallback_provider == "huggingface":
+            return HuggingFaceCvInterpreter()
+
+        return None
+
+    def _should_use_fallback(self, ai_result: Any) -> bool:
+        if self._fallback_ai is None:
+            return False
+
+        if ai_result.draft:
+            return False
+
+        return ai_result.status in {"degraded", "failed"}
+
     def interpret(self, text: str, file_name: str) -> CombinedInterpretationResult:
         deterministic = self._deterministic.interpret(text=text, file_name=file_name)
         ai_result = self._ai.interpret(text=text)
+        fallback_warnings: list[str] = []
+
+        if self._should_use_fallback(ai_result):
+            fallback_result = self._fallback_ai.interpret(text=text)
+            fallback_warnings.append(
+                f"Primary AI provider '{ai_result.provider}' returned '{ai_result.status}'; attempted fallback provider '{fallback_result.provider}'."
+            )
+            fallback_warnings.extend(fallback_result.warnings)
+
+            if fallback_result.draft:
+                ai_result = fallback_result
 
         merged_draft = deepcopy(deterministic.draft)
         provenance = "deterministic"
@@ -52,6 +95,7 @@ class CvInterpretationOrchestrator:
                 )
 
         warnings.extend(ai_result.warnings)
+        warnings.extend(fallback_warnings)
 
         return CombinedInterpretationResult(
             draft=merged_draft,

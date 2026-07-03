@@ -5,6 +5,7 @@ import json
 import os
 from dataclasses import dataclass
 from typing import Any
+from pydantic import BaseModel, Field, ValidationError
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -21,15 +22,52 @@ class MistralInterpretationResult:
     draft: dict[str, Any] | None
 
 
+class _DraftProfile(BaseModel):
+    name: str | None = None
+    jobTitle: str | None = None
+    linkedIn: str | None = None
+    gitHub: str | None = None
+    biography: str | None = None
+
+
+class _DraftEducation(BaseModel):
+    studies: list[dict[str, Any]] = Field(default_factory=list)
+    certifications: list[dict[str, Any]] = Field(default_factory=list)
+    courses: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class _DraftSkills(BaseModel):
+    toolsAndTechnologies: list[dict[str, Any]] = Field(default_factory=list)
+    languages: list[dict[str, Any]] = Field(default_factory=list)
+    functionals: list[dict[str, Any]] = Field(default_factory=list)
+    personal: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class _DraftContract(BaseModel):
+    profile: _DraftProfile
+    education: _DraftEducation
+    skills: _DraftSkills
+    professionalExperience: list[dict[str, Any]] = Field(default_factory=list)
+
+
 class MistralCvInterpreter:
     """Attempts CV draft enrichment through the direct Mistral chat completions API."""
 
     def __init__(self) -> None:
         self._provider = "mistral"
-        self._model = os.getenv("MYEXPLITE_MISTRAL_MODEL", os.getenv("MYEXPLITE_AI_MODEL", "mistral-small-latest"))
+        self._model = os.getenv("MYEXPLITE_MISTRAL_MODEL", os.getenv("MYEXPLITE_AI_MODEL", "mistral-medium-latest"))
         self._api_key = os.getenv("MISTRAL_API_KEY", "")
         self._endpoint = os.getenv("MISTRAL_API_URL", "https://api.mistral.ai/v1/chat/completions")
         self._timeout_seconds = float(os.getenv("MYEXPLITE_MISTRAL_TIMEOUT", "30"))
+        self._max_tokens = int(os.getenv("MYEXPLITE_MISTRAL_MAX_TOKENS", "700"))
+        self._aggressive_retry_enabled = os.getenv("MYEXPLITE_MISTRAL_AGGRESSIVE_RETRY", "false").strip().lower() in {
+            "1",
+            "true",
+            "yes",
+            "on",
+        }
+        self._reduced_input_chars = int(os.getenv("MYEXPLITE_MISTRAL_REDUCED_INPUT_CHARS", "1200"))
+        self._reduced_max_tokens = int(os.getenv("MYEXPLITE_MISTRAL_REDUCED_MAX_TOKENS", "500"))
         self._repair_enabled = os.getenv("MYEXPLITE_MISTRAL_JSON_REPAIR", "true").strip().lower() in {
             "1",
             "true",
@@ -49,23 +87,9 @@ class MistralCvInterpreter:
             )
 
         try:
-            payload = self._request_completion(text=text, strict_retry=False)
-            parsed, parse_warning, response_content = self._parse_response(payload)
-
-            if not parsed:
-                retry_payload = self._request_completion(text=text, strict_retry=True)
-                parsed, retry_warning, retry_content = self._parse_response(retry_payload)
-                if parsed:
-                    parse_warning = "Initial Mistral response was not draft JSON; used strict JSON retry."
-                else:
-                    parse_warning = retry_warning or parse_warning
-                    response_content = retry_content or response_content
-
-            if not parsed and response_content and self._repair_enabled:
-                repaired, repaired_warning = self._attempt_json_repair(response_content)
-                if repaired:
-                    parsed = repaired
-                    parse_warning = repaired_warning
+            parsed, parse_warning, response_content = self._attempt_initial_and_strict_parse(text)
+            parsed, parse_warning = self._attempt_repair_if_needed(parsed, parse_warning, response_content)
+            parsed, parse_warning = self._attempt_aggressive_retry_if_needed(parsed, parse_warning, text)
         except Exception as exc:
             return MistralInterpretationResult(
                 attempted=True,
@@ -95,10 +119,58 @@ class MistralCvInterpreter:
             draft=parsed,
         )
 
-    def _request_completion(self, text: str, strict_retry: bool) -> dict[str, Any]:
+    def _attempt_initial_and_strict_parse(self, text: str) -> tuple[dict[str, Any] | None, str | None, str | None]:
+        payload = self._request_completion(text=text, strict_retry=False, max_tokens=self._max_tokens)
+        parsed, parse_warning, response_content = self._parse_response(payload)
+        if parsed:
+            return parsed, parse_warning, response_content
+
+        retry_payload = self._request_completion(text=text, strict_retry=True, max_tokens=self._max_tokens)
+        retry_parsed, retry_warning, retry_content = self._parse_response(retry_payload)
+        if retry_parsed:
+            return retry_parsed, "Initial Mistral response was not draft JSON; used strict JSON retry.", retry_content
+
+        return None, retry_warning or parse_warning, retry_content or response_content
+
+    def _attempt_repair_if_needed(
+        self,
+        parsed: dict[str, Any] | None,
+        parse_warning: str | None,
+        response_content: str | None,
+    ) -> tuple[dict[str, Any] | None, str | None]:
+        if parsed or not response_content or not self._repair_enabled:
+            return parsed, parse_warning
+
+        repaired, repaired_warning = self._attempt_json_repair(response_content, parse_warning)
+        if repaired:
+            return repaired, repaired_warning
+
+        return parsed, parse_warning
+
+    def _attempt_aggressive_retry_if_needed(
+        self,
+        parsed: dict[str, Any] | None,
+        parse_warning: str | None,
+        text: str,
+    ) -> tuple[dict[str, Any] | None, str | None]:
+        if parsed or not self._aggressive_retry_enabled:
+            return parsed, parse_warning
+
+        reduced_payload = self._request_completion(
+            text=text[: self._reduced_input_chars],
+            strict_retry=True,
+            max_tokens=self._reduced_max_tokens,
+        )
+        reduced_parsed, reduced_warning, _ = self._parse_response(reduced_payload)
+        if reduced_parsed:
+            return reduced_parsed, "Recovered with reduced-budget strict JSON retry after previous parsing/validation failures."
+
+        return None, reduced_warning or parse_warning
+
+    def _request_completion(self, text: str, strict_retry: bool, max_tokens: int) -> dict[str, Any]:
         request = Request(
             url=self._endpoint,
-            data=json.dumps(self._build_request_body(text=text, strict_retry=strict_retry)).encode("utf-8"),
+            data=json.dumps(self._build_request_body(text=text, strict_retry=strict_retry, max_tokens=max_tokens)).encode("utf-8"),
             headers={
                 "Authorization": f"Bearer {self._api_key}",
                 "Content-Type": JSON_CONTENT_TYPE,
@@ -118,7 +190,7 @@ class MistralCvInterpreter:
                     "model": self._model,
                     "messages": messages,
                     "temperature": 0.0,
-                    "max_tokens": 700,
+                    "max_tokens": self._max_tokens,
                     "response_format": {"type": "json_object"},
                 }
             ).encode("utf-8"),
@@ -133,7 +205,7 @@ class MistralCvInterpreter:
         with urlopen(request, timeout=self._timeout_seconds) as response:
             return json.loads(response.read().decode("utf-8"))
 
-    def _build_request_body(self, text: str, strict_retry: bool) -> dict[str, Any]:
+    def _build_request_body(self, text: str, strict_retry: bool, max_tokens: int) -> dict[str, Any]:
         return {
             "model": self._model,
             "messages": [
@@ -144,7 +216,7 @@ class MistralCvInterpreter:
                 {"role": "user", "content": self._build_prompt(text=text, strict_retry=strict_retry)},
             ],
             "temperature": 0.1,
-            "max_tokens": 700,
+            "max_tokens": max_tokens,
             "response_format": {"type": "json_object"},
         }
 
@@ -198,7 +270,18 @@ class MistralCvInterpreter:
                 content,
             )
 
-        normalized_draft = self._normalize_draft(draft)
+        validated_draft, validation_error = self._validate_draft_with_pydantic(draft)
+        if not validated_draft:
+            warning = "Mistral response JSON did not satisfy draft contract types"
+            if validation_error:
+                warning = f"{warning} ({validation_error})"
+            return (
+                None,
+                f"{warning}; continuing with deterministic draft.",
+                content,
+            )
+
+        normalized_draft = self._normalize_draft(validated_draft)
         if not normalized_draft:
             return (
                 None,
@@ -208,12 +291,17 @@ class MistralCvInterpreter:
 
         return normalized_draft, None, content
 
-    def _attempt_json_repair(self, response_content: str) -> tuple[dict[str, Any] | None, str | None]:
+    def _attempt_json_repair(self, response_content: str, validation_hint: str | None) -> tuple[dict[str, Any] | None, str | None]:
+        hint_segment = ""
+        if validation_hint:
+            hint_segment = f"Validation error to fix: {validation_hint}\n"
+
         repair_prompt = (
             "Convert the following model output into one valid JSON CV draft object. "
             "Return ONLY JSON. Do not include markdown or explanations. "
             "Keep this exact top-level shape with keys profile, education, skills, professionalExperience. "
-            "If a field is unknown, use null for scalar fields and [] for array fields.\n\n"
+            "If a field is unknown, use null for scalar fields and [] for array fields.\n"
+            f"{hint_segment}\n"
             f"MODEL_OUTPUT:\n{response_content[:3500]}"
         )
 
@@ -271,10 +359,21 @@ class MistralCvInterpreter:
             value = content.get(key)
             if isinstance(value, str) and value.strip():
                 return value.strip()
-            if isinstance(value, dict):
-                return json.dumps(value)
 
         return None
+
+    def _validate_draft_with_pydantic(self, draft: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
+        try:
+            validated = _DraftContract.model_validate(draft)
+            return validated.model_dump(), None
+        except ValidationError as exc:
+            first_error = exc.errors()[0] if exc.errors() else None
+            if not first_error:
+                return None, "schema validation failed"
+
+            location = ".".join(str(part) for part in first_error.get("loc", ())) or "unknown"
+            message = first_error.get("msg", "invalid value")
+            return None, f"{location}: {message}"
 
     def _parse_json_text(self, payload: str) -> Any:
         stripped = self._strip_json_fence(payload)
