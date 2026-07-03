@@ -6,7 +6,7 @@ import os
 from typing import Any
 
 from app.services.cv_hf_interpreter import HuggingFaceCvInterpreter
-from app.services.cv_gemini_interpreter import GeminiCvInterpreter
+from app.services.cv_groq_interpreter import GroqCvInterpreter
 from app.services.cv_interpreter import DeterministicCvInterpreter
 from app.services.cv_mistral_interpreter import MistralCvInterpreter
 
@@ -29,19 +29,24 @@ class CvInterpretationOrchestrator:
         self._fallback_ai = self._build_fallback_interpreter()
 
     def _build_ai_interpreter(self) -> Any:
-        provider = os.getenv("MYEXPLITE_AI_PROVIDER", "huggingface").strip().lower()
-
-        if provider == "gemini":
-            return GeminiCvInterpreter()
+        provider = os.getenv("MYEXPLITE_AI_PROVIDER", "mistral").strip().lower()
 
         if provider == "mistral":
             return MistralCvInterpreter()
 
+        if provider == "groq":
+            return GroqCvInterpreter()
+
         return HuggingFaceCvInterpreter()
 
     def _build_fallback_interpreter(self) -> Any | None:
-        primary_provider = os.getenv("MYEXPLITE_AI_PROVIDER", "huggingface").strip().lower()
-        default_fallback = "mistral" if primary_provider == "gemini" else ""
+        primary_provider = os.getenv("MYEXPLITE_AI_PROVIDER", "mistral").strip().lower()
+        if primary_provider == "mistral":
+            default_fallback = "groq"
+        elif primary_provider == "groq":
+            default_fallback = "mistral"
+        else:
+            default_fallback = ""
         fallback_provider = os.getenv("MYEXPLITE_AI_FALLBACK_PROVIDER", default_fallback).strip().lower()
         if not fallback_provider:
             return None
@@ -49,8 +54,8 @@ class CvInterpretationOrchestrator:
         if fallback_provider == "mistral":
             return MistralCvInterpreter()
 
-        if fallback_provider == "gemini":
-            return GeminiCvInterpreter()
+        if fallback_provider == "groq":
+            return GroqCvInterpreter()
 
         if fallback_provider == "huggingface":
             return HuggingFaceCvInterpreter()

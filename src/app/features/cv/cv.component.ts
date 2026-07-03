@@ -44,17 +44,26 @@ const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
               @for (study of collaborator().education.studies; track study.id) {
                 <article class="line-item">
                   <strong>{{ study.degreeName }}</strong>
-                  <span>{{ study.educationalCenter }} · {{ study.level }} · {{ study.finishDate }}</span>
+                  <span
+                    >{{ study.educationalCenter }} · {{ study.level }} ·
+                    {{ study.finishDate }}</span
+                  >
                 </article>
               }
             </div>
 
             <div>
               <h2>Certifications</h2>
-              @for (certification of collaborator().education.certifications; track certification.id) {
+              @for (
+                certification of collaborator().education.certifications;
+                track certification.id
+              ) {
                 <article class="line-item">
                   <strong>{{ certification.name }}</strong>
-                  <span>{{ certification.partner }} · {{ certification.acquireDate }} · {{ certification.expiredDate }}</span>
+                  <span
+                    >{{ certification.partner }} · {{ certification.acquireDate }} ·
+                    {{ certification.expiredDate }}</span
+                  >
                 </article>
               } @empty {
                 <p class="muted">No certifications yet.</p>
@@ -90,10 +99,33 @@ const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
 
         <mat-tab label="SKILLS">
           <section class="tab-panel skills-grid">
-            <ng-container *ngTemplateOutlet="skillList; context: { title: 'Tools and technologies', skills: collaborator().skills.toolsAndTechnologies }" />
-            <ng-container *ngTemplateOutlet="skillList; context: { title: 'Languages', skills: collaborator().skills.languages }" />
-            <ng-container *ngTemplateOutlet="skillList; context: { title: 'Functional', skills: collaborator().skills.functionals }" />
-            <ng-container *ngTemplateOutlet="skillList; context: { title: 'Personal', skills: collaborator().skills.personal }" />
+            <ng-container
+              *ngTemplateOutlet="
+                skillList;
+                context: {
+                  title: 'Tools and technologies',
+                  skills: collaborator().skills.toolsAndTechnologies,
+                }
+              "
+            />
+            <ng-container
+              *ngTemplateOutlet="
+                skillList;
+                context: { title: 'Languages', skills: collaborator().skills.languages }
+              "
+            />
+            <ng-container
+              *ngTemplateOutlet="
+                skillList;
+                context: { title: 'Functional', skills: collaborator().skills.functionals }
+              "
+            />
+            <ng-container
+              *ngTemplateOutlet="
+                skillList;
+                context: { title: 'Personal', skills: collaborator().skills.personal }
+              "
+            />
           </section>
         </mat-tab>
 
@@ -124,7 +156,11 @@ const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
               </article>
             }
 
-            <form [formGroup]="experienceForm" class="add-form experience-form" (ngSubmit)="addExperience()">
+            <form
+              [formGroup]="experienceForm"
+              class="add-form experience-form"
+              (ngSubmit)="addExperience()"
+            >
               <h2>Add experience</h2>
               <mat-form-field appearance="outline">
                 <mat-label>Project</mat-label>
@@ -138,7 +174,9 @@ const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
                 <mat-label>Role</mat-label>
                 <input matInput formControlName="role" />
               </mat-form-field>
-              <button mat-stroked-button type="submit"><mat-icon>add</mat-icon>Add experience</button>
+              <button mat-stroked-button type="submit">
+                <mat-icon>add</mat-icon>Add experience
+              </button>
             </form>
           </section>
         </mat-tab>
@@ -151,14 +189,26 @@ const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
                 <p>Upload a PDF or DOCX file to automatically extract and review the CV data.</p>
               </div>
 
-              <input #cvFileInput class="file-input" type="file" accept=".pdf,.docx" (change)="selectCvFile($event)" />
+              <input
+                #cvFileInput
+                class="file-input"
+                type="file"
+                accept=".pdf,.docx"
+                (change)="selectCvFile($event)"
+              />
 
               <div class="file-actions">
                 <button mat-stroked-button type="button" (click)="cvFileInput.click()">
                   <mat-icon>attach_file</mat-icon>
                   Choose file
                 </button>
-                <button mat-flat-button color="primary" type="button" [disabled]="!selectedFile() || importing()" (click)="startImport()">
+                <button
+                  mat-flat-button
+                  color="primary"
+                  type="button"
+                  [disabled]="!selectedFile() || importing()"
+                  (click)="startImport()"
+                >
                   <mat-icon>upload_file</mat-icon>
                   Extract and review
                 </button>
@@ -189,7 +239,10 @@ const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
                 <mat-card-header>
                   <mat-icon mat-card-avatar>done_all</mat-icon>
                   <mat-card-title>CV draft ready for review</mat-card-title>
-                  <mat-card-subtitle>{{ result.file_name }} · {{ result.character_count }} characters</mat-card-subtitle>
+                  <mat-card-subtitle
+                    >{{ result.file_name }} ·
+                    {{ result.character_count }} characters</mat-card-subtitle
+                  >
                 </mat-card-header>
                 <mat-card-content>
                   <dl class="draft-summary">
@@ -235,7 +288,13 @@ const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
                   }
                 </mat-card-content>
                 <mat-card-actions>
-                  <button mat-button type="button" [disabled]="applying()" (click)="applyImport()">
+                  <button
+                    mat-stroked-button
+                    type="button"
+                    [disabled]="applying()"
+                    (click)="applyImport()"
+                    style="margin-right: 12px;"
+                  >
                     @if (applying()) {
                       <ng-container>
                         <mat-spinner diameter="16" />
@@ -243,19 +302,28 @@ const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
                       </ng-container>
                     } @else {
                       <ng-container>
-                        <mat-icon>check_circle</mat-icon>
                         <span>Apply to profile</span>
                       </ng-container>
                     }
                   </button>
-                  <button mat-button type="button" [disabled]="applying()" (click)="clearExtraction()">Clear</button>
+                  <button
+                    mat-button
+                    type="button"
+                    [disabled]="applying()"
+                    (click)="clearExtraction()"
+                  >
+                    Clear
+                  </button>
                 </mat-card-actions>
               </mat-card>
             }
 
             <section class="cv-summary">
               <h2>{{ collaborator().displayName }}</h2>
-              <p>{{ collaborator().jobTitle }} · {{ collaborator().agencyName }} · {{ collaborator().location }}</p>
+              <p>
+                {{ collaborator().jobTitle }} · {{ collaborator().agencyName }} ·
+                {{ collaborator().location }}
+              </p>
               <p>{{ collaborator().biography }}</p>
 
               <mat-divider />
@@ -269,7 +337,10 @@ const SUPPORTED_CV_EXTENSIONS = ['.pdf', '.docx'] as const;
 
               <h3>Experience</h3>
               @for (experience of collaborator().professionalExperience; track experience.id) {
-                <p><strong>{{ experience.company }}</strong> · {{ experience.startDate }} - {{ experience.endDate }}</p>
+                <p>
+                  <strong>{{ experience.company }}</strong> · {{ experience.startDate }} -
+                  {{ experience.endDate }}
+                </p>
               }
             </section>
           </section>
@@ -306,7 +377,9 @@ export class CvComponent {
   protected readonly extractionResult = signal<CvTextExtractionResult | null>(null);
   protected readonly importError = signal<string | null>(null);
   protected readonly importSuccess = signal<string | null>(null);
-  protected readonly topSkills = computed(() => this.collaborator().skills.toolsAndTechnologies.slice(0, 8));
+  protected readonly topSkills = computed(() =>
+    this.collaborator().skills.toolsAndTechnologies.slice(0, 8),
+  );
 
   protected readonly educationForm = this.fb.nonNullable.group({
     name: ['', Validators.required],
@@ -451,7 +524,8 @@ export class CvComponent {
   private getImportErrorMessage(error: unknown): string {
     if (typeof error === 'object' && error !== null && 'error' in error) {
       const httpError = error as { error?: { detail?: unknown } | string };
-      const detail = typeof httpError.error === 'object' ? httpError.error?.detail : httpError.error;
+      const detail =
+        typeof httpError.error === 'object' ? httpError.error?.detail : httpError.error;
 
       if (typeof detail === 'string' && detail.trim()) {
         return detail;

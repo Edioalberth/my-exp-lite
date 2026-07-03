@@ -5,7 +5,9 @@ from fastapi import FastAPI, HTTPException, UploadFile, status
 from starlette.concurrency import run_in_threadpool
 
 from app.schemas.cv_import import CvTextExtractionResponse, HealthResponse, InterpretationMetadata
+from app.services.cv_business_mapper import CollaboratorCvBusinessMapper
 from app.services.cv_parser import CvParsingError, DoclingCvParser
+from app.services.cv_preprocessor import CvMarkdownPreprocessor
 from app.services.cv_orchestrator import CvInterpretationOrchestrator
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
@@ -18,7 +20,9 @@ GENERIC_CONTENT_TYPES = {"application/octet-stream", "binary/octet-stream"}
 
 app = FastAPI(title="myExpLite CV Import Backend", version="0.1.0")
 parser = DoclingCvParser()
+preprocessor = CvMarkdownPreprocessor()
 interpreter = CvInterpretationOrchestrator()
+business_mapper = CollaboratorCvBusinessMapper()
 
 
 @app.get("/api/health", response_model=HealthResponse)
@@ -40,17 +44,19 @@ async def import_cv(file: UploadFile) -> CvTextExtractionResponse:
         temp_path.unlink(missing_ok=True)
         await file.close()
 
-    interpreted = interpreter.interpret(text=parsed.text, file_name=uploaded_file_name)
+    processed = await run_in_threadpool(preprocessor.preprocess, parsed.text)
+    interpreted = interpreter.interpret(text=processed.text, file_name=uploaded_file_name)
+    mapped = await run_in_threadpool(business_mapper.map_draft, interpreted.draft, uploaded_file_name)
 
-    combined_warnings = list(parsed.warnings) + list(interpreted.warnings)
+    combined_warnings = list(parsed.warnings) + list(processed.warnings) + list(interpreted.warnings) + list(mapped.warnings)
 
     return CvTextExtractionResponse(
         file_name=uploaded_file_name,
         content_type=file.content_type or "application/octet-stream",
-        character_count=len(parsed.text),
-        preview=build_preview(parsed.text),
+        character_count=len(processed.text),
+        preview=build_preview(processed.text),
         warnings=combined_warnings,
-        draft=interpreted.draft,
+        draft=mapped.draft,
         interpretation=InterpretationMetadata(
             ai_attempted=interpreted.ai_attempted,
             ai_status=interpreted.ai_status,

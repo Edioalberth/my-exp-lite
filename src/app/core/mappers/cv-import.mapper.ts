@@ -4,12 +4,39 @@ import { BackendCvDraft, CvImportResult } from '../models/collaborator-cv.model'
  * Converts a backend CV draft into a frontend CvImportResult shape.
  * Maps backend draft fields to frontend model with strict nullability and type handling.
  */
-export function convertBackendDraftToImportResult(draft: BackendCvDraft | null | undefined): CvImportResult {
+export function convertBackendDraftToImportResult(
+  draft: BackendCvDraft | null | undefined,
+): CvImportResult {
   if (!draft) {
     return {};
   }
 
   const result: CvImportResult = {};
+
+  // Map profile
+  if (draft.profile) {
+    const name = normalizeNullableString(draft.profile.name);
+    const jobTitle = normalizeNullableString(draft.profile.jobTitle);
+    const linkedIn = normalizeNullableString(draft.profile.linkedIn);
+    const gitHub = normalizeNullableString(draft.profile.gitHub);
+    const biography = normalizeNullableString(draft.profile.biography);
+
+    if (name) {
+      result.name = name;
+    }
+    if (jobTitle) {
+      result.jobTitle = jobTitle;
+    }
+    if (linkedIn) {
+      result.linkedIn = linkedIn;
+    }
+    if (gitHub) {
+      result.gitHub = gitHub;
+    }
+    if (biography) {
+      result.biography = biography;
+    }
+  }
 
   // Map education
   if (draft.education) {
@@ -40,7 +67,7 @@ export function convertBackendDraftToImportResult(draft: BackendCvDraft | null |
         endDate: exp['endDate'] || '',
         projects: normalizeProjects(exp['projects']),
       }))
-      .filter(exp => exp.company.trim());
+      .filter((exp) => exp.company.trim());
   }
 
   return result;
@@ -48,7 +75,13 @@ export function convertBackendDraftToImportResult(draft: BackendCvDraft | null |
 
 function normalizeStudies(
   items: Record<string, any>[] | undefined,
-): Array<{ id: number; degreeName: string; educationalCenter: string; level: string; finishDate: string }> {
+): Array<{
+  id: number;
+  degreeName: string;
+  educationalCenter: string;
+  level: string;
+  finishDate: string;
+}> {
   if (!Array.isArray(items)) return [];
   return items
     .filter((item): item is Record<string, any> => item && typeof item === 'object')
@@ -59,12 +92,20 @@ function normalizeStudies(
       level: item['level'] || item['studiesLevel'] || '',
       finishDate: item['finishDate'] || item['finish_date'] || '',
     }))
-    .filter(s => s.degreeName.trim());
+    .filter((s) => s.degreeName.trim());
 }
 
 function normalizeCertifications(
   items: Record<string, any>[] | undefined,
-): Array<{ id: number; name: string; partner: string; center: string; acquireDate: string; expiredDate: string; validated: boolean }> {
+): Array<{
+  id: number;
+  name: string;
+  partner: string;
+  center: string;
+  acquireDate: string;
+  expiredDate: string;
+  validated: boolean;
+}> {
   if (!Array.isArray(items)) return [];
   return items
     .filter((item): item is Record<string, any> => item && typeof item === 'object')
@@ -77,12 +118,19 @@ function normalizeCertifications(
       expiredDate: item['expiredDate'] || item['expired_date'] || '',
       validated: item['validated'] ?? false,
     }))
-    .filter(c => c.name.trim());
+    .filter((c) => c.name.trim());
 }
 
 function normalizeCourses(
   items: Record<string, any>[] | undefined,
-): Array<{ id: number; name: string; center: string; finishDate: string; hours: number; typology: string }> {
+): Array<{
+  id: number;
+  name: string;
+  center: string;
+  finishDate: string;
+  hours: number;
+  typology: string;
+}> {
   if (!Array.isArray(items)) return [];
   return items
     .filter((item): item is Record<string, any> => item && typeof item === 'object')
@@ -94,7 +142,7 @@ function normalizeCourses(
       hours: item['hours'] || item['hoursAmount'] || 0,
       typology: item['typology'] || '',
     }))
-    .filter(c => c.name.trim());
+    .filter((c) => c.name.trim());
 }
 
 function normalizeSkills(
@@ -103,17 +151,27 @@ function normalizeSkills(
   if (!Array.isArray(items)) return [];
   return items
     .filter((item): item is Record<string, any> => item && typeof item === 'object')
-    .map(item => ({
+    .map((item) => ({
       name: item['name'] || '',
       level: parseFloat(item['level']) || 0,
     }))
-    .filter(s => s.name.trim())
+    .filter((s) => s.name.trim())
     .slice(0, 50);
 }
 
 function normalizeProjects(
   items: Record<string, any>[] | undefined,
-): Array<{ id: number; project: string; client: string; sector: string; role: string; responsibilities: string[]; technologies: string[]; startDate: string; endDate: string }> {
+): Array<{
+  id: number;
+  project: string;
+  client: string;
+  sector: string;
+  role: string;
+  responsibilities: string[];
+  technologies: string[];
+  startDate: string;
+  endDate: string;
+}> {
   if (!Array.isArray(items)) return [];
   return items
     .filter((item): item is Record<string, any> => item && typeof item === 'object')
@@ -128,11 +186,28 @@ function normalizeProjects(
       startDate: item['startDate'] || item['start_date'] || '',
       endDate: item['endDate'] || item['end_date'] || '',
     }))
-    .filter(p => p.project.trim());
+    .filter((p) => p.project.trim());
 }
 
 function normalizeStringArray(value: any): string[] {
-  if (Array.isArray(value)) return value.filter(v => typeof v === 'string').map(v => v.trim()).filter(v => v);
-  if (typeof value === 'string') return value.split(',').map(v => v.trim()).filter(v => v);
+  if (Array.isArray(value))
+    return value
+      .filter((v) => typeof v === 'string')
+      .map((v) => v.trim())
+      .filter((v) => v);
+  if (typeof value === 'string')
+    return value
+      .split(',')
+      .map((v) => v.trim())
+      .filter((v) => v);
   return [];
+}
+
+function normalizeNullableString(value: unknown): string | null {
+  if (typeof value !== 'string') {
+    return null;
+  }
+
+  const normalized = value.trim();
+  return normalized.length > 0 ? normalized : null;
 }

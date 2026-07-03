@@ -262,11 +262,25 @@ export interface CvImportDraft {
 }
 
 export interface CollaboratorImportPatch {
-  profile?: Partial<Pick<CollaboratorCv, 'name' | 'jobTitle' | 'linkedIn' | 'gitHub' | 'biography'>>;
+  profile?: Partial<
+    Pick<CollaboratorCv, 'name' | 'jobTitle' | 'linkedIn' | 'gitHub' | 'biography'>
+  >;
   education?: Partial<EducationSection>;
   skills?: Partial<SkillsSection>;
   professionalExperience?: ExperienceEntry[];
   reviewedFields: ImportedFieldReview[];
 }
 
-export type CvImportResult = Partial<Pick<CollaboratorCv, 'education' | 'skills' | 'professionalExperience'>>;
+export type CvImportResult = Partial<
+  Pick<
+    CollaboratorCv,
+    | 'name'
+    | 'jobTitle'
+    | 'linkedIn'
+    | 'gitHub'
+    | 'biography'
+    | 'education'
+    | 'skills'
+    | 'professionalExperience'
+  >
+>;
