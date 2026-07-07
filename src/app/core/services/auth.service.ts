@@ -13,12 +13,13 @@ export class AuthService {
 
   login(email: string, password: string): boolean {
     const normalizedEmail = email.trim().toLowerCase();
+    const normalizedPassword = password.trim();
 
-    if (!normalizedEmail.endsWith('@soprasteria.com') || !SAFE_PASSWORD_PATTERN.test(password)) {
+    if (!normalizedEmail.endsWith('@soprasteria.com') || !SAFE_PASSWORD_PATTERN.test(normalizedPassword)) {
       return false;
     }
 
-    const collaborator = this.collaboratorData.selectByCredentials(normalizedEmail, password);
+    const collaborator = this.collaboratorData.selectByCredentials(normalizedEmail, normalizedPassword);
 
     if (!collaborator) {
       return false;

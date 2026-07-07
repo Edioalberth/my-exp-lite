@@ -37,7 +37,8 @@ export class CollaboratorDataService {
   selectByCredentials(email: string, password: string): CollaboratorCv | undefined {
     const normalizedEmail = email.trim().toLowerCase();
     const match = this.rawCollaborators.find(
-      (collaborator) => collaborator.email.toLowerCase() === normalizedEmail && collaborator.password === password,
+      (collaborator) =>
+        collaborator.email.toLowerCase() === normalizedEmail && collaborator.password === password,
     );
 
     if (!match) {
@@ -48,7 +49,9 @@ export class CollaboratorDataService {
     return this.selectedCollaborator();
   }
 
-  updateProfile(profile: Pick<CollaboratorCv, 'name' | 'jobTitle' | 'gitHub' | 'linkedIn' | 'biography'>): void {
+  updateProfile(
+    profile: Pick<CollaboratorCv, 'name' | 'jobTitle' | 'gitHub' | 'linkedIn' | 'biography'>,
+  ): void {
     this.patchSelected({
       ...profile,
       displayName: profile.name,
@@ -70,7 +73,10 @@ export class CollaboratorDataService {
     this.patchSelected({
       education: {
         ...collaborator.education,
-        certifications: [...collaborator.education.certifications, { ...certification, id: Date.now() }],
+        certifications: [
+          ...collaborator.education.certifications,
+          { ...certification, id: Date.now() },
+        ],
       },
     });
   }
@@ -88,14 +94,24 @@ export class CollaboratorDataService {
   addExperience(experience: Omit<ExperienceEntry, 'id'>): void {
     const collaborator = this.selectedCollaborator();
     this.patchSelected({
-      professionalExperience: [...collaborator.professionalExperience, { ...experience, id: Date.now() }],
+      professionalExperience: [
+        ...collaborator.professionalExperience,
+        { ...experience, id: Date.now() },
+      ],
     });
   }
 
   applyImport(result: CvImportResult): void {
     const collaborator = this.selectedCollaborator();
+    const importedName = result.name ?? collaborator.name;
 
     this.patchSelected({
+      name: importedName,
+      displayName: importedName,
+      jobTitle: result.jobTitle ?? collaborator.jobTitle,
+      linkedIn: result.linkedIn ?? collaborator.linkedIn,
+      gitHub: result.gitHub ?? collaborator.gitHub,
+      biography: result.biography ?? collaborator.biography,
       education: result.education ?? collaborator.education,
       skills: result.skills ?? collaborator.skills,
       professionalExperience: result.professionalExperience ?? collaborator.professionalExperience,
@@ -114,7 +130,9 @@ export class CollaboratorDataService {
   }
 
   private syncSelected(): void {
-    const selected = this.collaborators().find((collaborator) => collaborator.id === this.selectedId());
+    const selected = this.collaborators().find(
+      (collaborator) => collaborator.id === this.selectedId(),
+    );
     this.selectedCollaborator.set(selected ?? this.collaborators()[0]);
   }
 }

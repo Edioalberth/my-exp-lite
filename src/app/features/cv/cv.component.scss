@@ -85,10 +85,38 @@ p {
   grid-column: 1 / -1;
 }
 
-.view-actions {
-  display: flex;
-  justify-content: flex-end;
+.file-intake {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
   margin-bottom: 16px;
+  border: 1px solid #d7e2e7;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.file-intake p {
+  color: #5f6b73;
+}
+
+.file-input {
+  display: none;
+}
+
+.file-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.file-name,
+.error-text {
+  margin-bottom: 16px;
+}
+
+.error-text {
+  color: #b3261e;
+  font-weight: 600;
 }
 
 .import-state {
@@ -102,6 +130,63 @@ p {
 
 .review-card {
   margin-bottom: 16px;
+}
+
+.extraction-card mat-card-content {
+  display: grid;
+  gap: 16px;
+}
+
+.extraction-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.extraction-meta div {
+  padding: 12px;
+  border-radius: 8px;
+  background: #f6f9fb;
+}
+
+.extraction-meta dt {
+  color: #5f6b73;
+  font-size: 0.82rem;
+}
+
+.extraction-meta dd {
+  margin: 4px 0 0;
+  color: #12394a;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.warning-block,
+.preview-block {
+  display: grid;
+  gap: 8px;
+}
+
+.warning-block ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #5f4b00;
+}
+
+.preview-block pre {
+  max-height: 360px;
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+  background: #f6f9fb;
+  color: #12394a;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 .cv-summary {
@@ -118,5 +203,9 @@ p {
 
   .experience-item header {
     display: grid;
+  }
+
+  .extraction-meta {
+    grid-template-columns: 1fr;
   }
 }

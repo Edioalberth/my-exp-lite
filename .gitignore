@@ -42,3 +42,12 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+
+# Backend
+backend/.venv/
+backend/samples/
+backend/uploads/
+__pycache__/
+*.py[cod]
+.pytest_cache/
